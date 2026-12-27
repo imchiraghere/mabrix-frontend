@@ -1,0 +1,21 @@
+{
+  "name": "MABRIX Digital Connect",
+  "short_name": "MABRIX",
+  "description": "International Digital Marketing, SEO, Branding, Web Development & Digital Growth Agency.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c1033",
+  "theme_color": "#0c1033",
+  "icons": [
+    {
+      "src": "/assets/images/mabrix/mabrix-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/images/mabrix/mabrix-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
