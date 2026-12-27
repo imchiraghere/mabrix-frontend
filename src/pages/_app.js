@@ -6,7 +6,6 @@ import { useEffect, useRef, useState } from "react";
 import Head from "next/head";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/router";
-import { Plus_Jakarta_Sans, Manrope } from "next/font/google";
 import TopBar from "@/layouts/topbar";
 import Navbar from "@/layouts/navbar";
 import PageLoader from "@/components/global/page-loader";
@@ -23,17 +22,8 @@ const WhatsAppWidget = dynamic(() => import("@/components/global/whatsapp-widget
 const CookieConsent = dynamic(() => import("@/components/global/cookie-consent"), { ssr: false });
 const AdminShell = dynamic(() => import("@/admin/admin-shell"), { ssr: false });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
+const PLUS_JAKARTA_STYLE = { fontFamily: '"Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif' };
+const MANROPE_STYLE = { fontFamily: '"Manrope", ui-sans-serif, system-ui, sans-serif' };
 
 let clientSettings = null;
 
@@ -80,7 +70,7 @@ export default function App({ Component, pageProps, settings }) {
           <title key="title">MABRIX Admin Portal</title>
           <link key="icon" rel="icon" href={adminFavicon} />
         </Head>
-        <div className={manrope.className}>
+        <div style={MANROPE_STYLE}>
           <AdminShell isLoginPage={isAdminLogin}>
             <Component {...pageProps} />
           </AdminShell>
@@ -91,7 +81,7 @@ export default function App({ Component, pageProps, settings }) {
 
   return (
     <SettingsProvider settings={activeSettings}>
-      <div className={`${plusJakartaSans.className} min-h-screen flex flex-col bg-white`}>
+      <div className="min-h-screen flex flex-col bg-white" style={PLUS_JAKARTA_STYLE}>
         <PageLoader />
         <StructuredData id="global-schema" data={buildGlobalSchemas(activeSettings || {})} />
         <AnalyticsScripts />
