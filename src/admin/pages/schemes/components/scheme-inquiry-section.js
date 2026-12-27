@@ -181,7 +181,7 @@ export default function SchemeInquirySection() {
                   <FormikInput
                     name="title_light"
                     label="Title (Light / Highlight)"
-                    placeholder="e.g. with Raysteeds"
+                    placeholder="e.g. with MABRIX"
                   />
                 </div>
 

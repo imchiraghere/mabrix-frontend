@@ -62,8 +62,8 @@ const TestimonialsPage = () => {
             onSave={(updatedSeo) => updateSection("seo", updatedSeo)}
             isActive={isSectionActive("seo")}
             onStatusToggle={() => toggleSectionStatus("seo", "Testimonials SEO")}
-            defaultTitle="Testimonials & Installations | Raysteeds Energy Private Limited"
-            defaultDescription="Browse 500+ verified solar rooftop, commercial, and industrial installation projects delivered by Raysteeds Energy across Uttarakhand, Dehradun, and North India."
+            defaultTitle="Testimonials & Installations | MABRIX Digital Connect"
+            defaultDescription="Browse 500+ verified solar rooftop, commercial, and industrial installation projects delivered by MABRIX Digital Connect across Uttarakhand, Dehradun, and North India."
           />
           <TestimonialsBanner />
           <TestimonialsGrid />

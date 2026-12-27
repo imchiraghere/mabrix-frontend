@@ -226,7 +226,7 @@ export default function BlogCardsSection() {
                                   {/* Card Footer Matching Web UI */}
                                   <div className="p-2 sm:p-3 pt-1 border-t border-slate-100/80 dark:border-slate-800 flex items-center justify-between">
                                     <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                                      By {post.author || "Raysteeds"}
+                                      By {post.author || "MABRIX"}
                                     </span>
 
                                     <div className="flex items-center gap-1.5">

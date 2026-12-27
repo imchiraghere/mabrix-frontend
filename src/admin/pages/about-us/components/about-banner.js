@@ -94,7 +94,7 @@ export default function AboutBanner() {
               <FormikInput
                 name="tag_title"
                 label="Tag Badge Title"
-                placeholder="e.g. Raysteeds Energy Pvt Ltd"
+                placeholder="e.g. MABRIX Digital Connect"
                 required
               />
               <IconSelector name="tag_icon" label="Tag Badge Icon" />

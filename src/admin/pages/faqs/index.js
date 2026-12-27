@@ -60,7 +60,7 @@ const FaqsPage = () => {
             onSave={(updatedSeo) => updateSection("seo", updatedSeo)}
             isActive={isSectionActive("seo")}
             onStatusToggle={() => toggleSectionStatus("seo", "FAQs SEO")}
-            defaultTitle="FAQs | Raysteeds Energy Private Limited"
+            defaultTitle="FAQs | MABRIX Digital Connect"
             defaultDescription="Find answers to frequently asked questions about rooftop solar systems, PM Surya Ghar subsidies, net metering, and warranties."
           />
           <FaqsBanner />

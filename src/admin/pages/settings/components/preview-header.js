@@ -25,7 +25,7 @@ export default function PreviewHeader({ data, logo }) {
           </div>
           <div className="flex flex-col">
             <span className="text-base sm:text-lg font-bold tracking-tight text-[#1b1969] group-hover:text-amber-500 transition-colors">
-              {header.logo_title || "RAYSTEEDS ENERGY"}
+              {header.logo_title || "MABRIX DIGITAL CONNECT"}
             </span>
             <span className="text-[10px] sm:text-[11px] font-semibold text-slate-600 group-hover:text-[#1b1969] tracking-tight transition-colors">
               {header.logo_desc || "Delivering Excellence For Sustainable Future"}

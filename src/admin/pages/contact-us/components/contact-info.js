@@ -392,10 +392,10 @@ const ContactInfo = () => {
                                   <FormikInput
                                     name={`cards.${idx}.title`}
                                     label="Card Title"
-                                    placeholder="e.g. Raysteeds Corporate Office Address"
+                                    placeholder="e.g. MABRIX Corporate Office Address"
                                     required
                                   />
-                                  <FormikInput name={`cards.${idx}.company_name`} label="Company Name" placeholder="e.g. Raysteeds Energy Pvt. Ltd." />
+                                  <FormikInput name={`cards.${idx}.company_name`} label="Company Name" placeholder="e.g. MABRIX Digital Connect" />
                                 </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                   <IconSelector name={`cards.${idx}.icon`} label="Card Icon" />
@@ -466,7 +466,7 @@ const ContactInfo = () => {
                                   items={card?.emails || []}
                                   label="Email Addresses"
                                   addLabel="Add Email"
-                                  placeholder="e.g. info@raysteedsenergy.com"
+                                  placeholder="e.g. info@mabrixdigital.com"
                                   emptyLabel="No email addresses added yet. Click Add Email to add one."
                                 />
                               </>

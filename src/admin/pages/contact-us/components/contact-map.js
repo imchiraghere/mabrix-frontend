@@ -158,14 +158,14 @@ const ContactMap = () => {
                 rows={2}
                 name="desc"
                 label="Location Description"
-                placeholder="Visit Raysteeds Energy Private Limited at..."
+                placeholder="Visit MABRIX Digital Connect at..."
               />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <FormikInput
                   name="company_name"
                   label="Company Name"
-                  placeholder="e.g. RAYSTEEDS ENERGY PRIVATE LIMITED"
+                  placeholder="e.g. MABRIX DIGITAL CONNECT"
                   required
                 />
                 <IconSelector name="icon" label="Location Icon" />

@@ -6,7 +6,7 @@ import { trackEvent } from "@/utils/analytics";
     if (!key || typeof key !== "string") return "";
     let clean = key.trim();
     if (clean.includes("r2.cloudflarestorage.com")) {
-      const parts = clean.split("/raysteeds-energy/");
+      const parts = clean.split("/mabrix-media/");
       clean = parts[1] || parts[0];
     }
     return clean.split("?")[0].replace(/^\/+/, "");

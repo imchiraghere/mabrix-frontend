@@ -39,8 +39,8 @@ const EnergyAsAServiceSection = () => {
 
   const eaas = energyAsAService || getInitialEnergyAsAService();
   const solutions = Array.isArray(eaas.solutions) ? eaas.solutions : [];
-  const raysteedsSteps = Array.isArray(eaas.raysteeds_steps)
-    ? eaas.raysteeds_steps
+  const mabrixSteps = Array.isArray(eaas.mabrix_steps)
+    ? eaas.mabrix_steps
     : [];
   const customerSteps = Array.isArray(eaas.customer_steps)
     ? eaas.customer_steps
@@ -52,7 +52,7 @@ const EnergyAsAServiceSection = () => {
       <Accordion
         index={5}
         title="Energy as a Service (EaaS) Section"
-        subtitle="EaaS header showcase, 3 solution cards, and Raysteeds EaaS lifecycle model."
+        subtitle="EaaS header showcase, 3 solution cards, and MABRIX EaaS lifecycle model."
         icon={ZapIcon}
         isOpen={openAccordion === ENERGY_AS_A_SERVICE}
         onToggle={() => toggleAccordion(ENERGY_AS_A_SERVICE)}
@@ -158,16 +158,16 @@ const EnergyAsAServiceSection = () => {
             </div>
           )}
 
-          {(raysteedsSteps.length > 0 || customerSteps.length > 0) && (
+          {(mabrixSteps.length > 0 || customerSteps.length > 0) && (
             <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 flex flex-wrap items-center justify-between gap-2 text-[11px]">
               <div className="flex flex-wrap items-center gap-1.5">
-                {raysteedsSteps.map((step, i) => (
+                {mabrixSteps.map((step, i) => (
                   <React.Fragment key={i}>
                     <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full border border-slate-200 dark:border-slate-700 font-bold text-slate-800 dark:text-slate-200">
                       {step.icon && <RenderIcon name={step.icon} size={12} />}
                       {step.title}
                     </span>
-                    {i < raysteedsSteps.length - 1 && (
+                    {i < mabrixSteps.length - 1 && (
                       <ChevronsRightIcon size={12} className="text-amber-500" />
                     )}
                   </React.Fragment>
@@ -417,14 +417,14 @@ const EnergyAsAServiceSection = () => {
               </Modal.Section>
 
               <Modal.Section
-                title="The Raysteeds EaaS Model"
+                title="The MABRIX EaaS Model"
                 description="Lifecycle steps, center customer bridge badge, and customer outcome steps."
                 badge="Flow Model"
               >
                 <FormikInput
                   name="model_heading"
                   label="Model Box Heading"
-                  placeholder="e.g. THE RAYSTEEDS EaaS MODEL"
+                  placeholder="e.g. THE MABRIX EaaS MODEL"
                 />
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/40">
@@ -445,12 +445,12 @@ const EnergyAsAServiceSection = () => {
                   />
                 </div>
 
-                <FieldArray name="raysteeds_steps">
+                <FieldArray name="mabrix_steps">
                   {({ push, remove }) => (
                     <div className="space-y-2.5">
                       <div className="flex items-center justify-between">
                         <Label
-                          label={`Raysteeds Lifecycle Steps (${values.raysteeds_steps.length})`}
+                          label={`MABRIX Lifecycle Steps (${values.mabrix_steps.length})`}
                         />
                         <Button
                           type="button"
@@ -463,7 +463,7 @@ const EnergyAsAServiceSection = () => {
                         </Button>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        {values.raysteeds_steps.map((_, idx) => (
+                        {values.mabrix_steps.map((_, idx) => (
                           <div
                             key={idx}
                             className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-2"
@@ -482,20 +482,20 @@ const EnergyAsAServiceSection = () => {
                             </div>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                               <FormikIconSelector
-                                name={`raysteeds_steps.${idx}.icon`}
+                                name={`mabrix_steps.${idx}.icon`}
                                 label="Icon"
                                 allowImage
                               />
                               <FormikInput
-                                name={`raysteeds_steps.${idx}.title`}
+                                name={`mabrix_steps.${idx}.title`}
                                 label="Title"
                                 placeholder="INVEST"
                               />
                             </div>
                             <FormikInput
-                              name={`raysteeds_steps.${idx}.desc`}
+                              name={`mabrix_steps.${idx}.desc`}
                               label="Description"
-                              placeholder="Raysteeds invests in the asset."
+                              placeholder="MABRIX invests in the asset."
                             />
                           </div>
                         ))}

@@ -162,7 +162,7 @@ export default function ProductInquirySection() {
                 <FormikInput
                   name="email"
                   label="Official Email"
-                  placeholder="contact@raysteedsenergy.com"
+                  placeholder="contact@mabrixdigital.com"
                 />
                 <FormikInput
                   name="address"

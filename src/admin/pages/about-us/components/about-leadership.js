@@ -225,7 +225,7 @@ export default function AboutLeadership() {
                           </div>
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <FormikInput name={`members.${idx}.company`} label="Company Name on Photo" placeholder="e.g. Raysteeds Energy Pvt. Ltd." />
+                            <FormikInput name={`members.${idx}.company`} label="Company Name on Photo" placeholder="e.g. MABRIX Digital Connect" />
                             <FormikInput name={`members.${idx}.location`} label="Location Sub-text" placeholder="e.g. Headquartered in Dehradun" />
                           </div>
 

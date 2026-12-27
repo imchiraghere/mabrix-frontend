@@ -68,8 +68,8 @@ const PageAboutUs = () => {
             onSave={(updatedSeo) => updateSection("seo", updatedSeo)}
             isActive={isSectionActive("seo")}
             onStatusToggle={() => toggleSectionStatus("seo", "About Us SEO")}
-            defaultTitle="About Us | Raysteeds Energy Private Limited"
-            defaultDescription="Learn about Raysteeds Energy, our mission, vision, leadership, and ISO-certified EPC delivery excellence in clean solar solutions across India."
+            defaultTitle="About Us | MABRIX Digital Connect"
+            defaultDescription="Learn about MABRIX Digital Connect, our mission, vision, leadership, and ISO-certified EPC delivery excellence in clean solar solutions across India."
           />
           <AboutBanner />
           <AboutOverview />

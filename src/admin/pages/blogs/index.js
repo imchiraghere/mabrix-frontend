@@ -59,8 +59,8 @@ const BlogsPage = () => {
             onSave={(updatedSeo) => updateSeo(updatedSeo)}
             isActive={isSectionActive("seo")}
             onStatusToggle={() => toggleSectionStatus("seo", "Blogs SEO")}
-            defaultTitle="Solar Energy Knowledge Base & Blog | Raysteeds Energy"
-            defaultDescription="Read expert articles on solar energy, government schemes, net metering, and clean energy technology from Raysteeds Energy."
+            defaultTitle="Solar Energy Knowledge Base & Blog | MABRIX Digital Connect"
+            defaultDescription="Read expert articles on solar energy, government schemes, net metering, and clean energy technology from MABRIX Digital Connect."
           />
           <BlogBanner />
           <BlogCardsSection />

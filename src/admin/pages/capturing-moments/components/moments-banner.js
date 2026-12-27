@@ -120,7 +120,7 @@ const MomentsBanner = () => {
                   <FormikInput
                     name="tag_title"
                     label="Tag Badge Title"
-                    placeholder="e.g. Raysteeds In Action"
+                    placeholder="e.g. MABRIX In Action"
                     required
                   />
 

@@ -79,8 +79,8 @@ const MomentsPage = () => {
             onSave={(updatedSeo) => updateSection("seo", updatedSeo)}
             isActive={isSectionActive("seo")}
             onStatusToggle={() => toggleSectionStatus("seo", "Moments SEO")}
-            defaultTitle="Capturing Moments & Behind The Scenes | Raysteeds Energy"
-            defaultDescription="Experience the journey of Raysteeds Energy through our cherished moments, on-site solar installations, team culture, and milestones driving clean energy across India."
+            defaultTitle="Capturing Moments & Behind The Scenes | MABRIX Digital Connect"
+            defaultDescription="Experience the journey of MABRIX Digital Connect through our cherished moments, on-site solar installations, team culture, and milestones driving clean energy across India."
           />
           <MomentsBanner />
           <MomentsPhotos />

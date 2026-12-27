@@ -38,7 +38,7 @@ export const getBlankFooterSocial = () => ({
 });
 
 export const PRESET_SOCIAL_COLORS = [
-  { label: "Raysteeds Amber", color: "#ffbe18" },
+  { label: "MABRIX Amber", color: "#ffbe18" },
   { label: "Facebook", color: "#1877F2" },
   { label: "Instagram", color: "#E4405F" },
   { label: "LinkedIn", color: "#0A66C2" },

@@ -187,7 +187,7 @@ const MomentsModal = () => {
                       <FormikInput
                         name="alt"
                         label="Alt Text / Accessibility"
-                        placeholder="e.g. Raysteeds rooftop solar installation"
+                        placeholder="e.g. MABRIX rooftop solar installation"
                       />
                     </div>
                   </div>

@@ -35,14 +35,14 @@ export default function AboutAdvantages() {
     <>
       <Accordion
         index={10}
-        title="The Raysteeds Advantage & Engineering Differentiators"
+        title="The MABRIX Advantage & Engineering Differentiators"
         subtitle="Core differentiators, equipment quality guarantees, and the free site visit call-to-action banner."
         icon={SparklesIcon}
         isOpen={openAccordion === "about-advantages"}
         onToggle={() => toggleAccordion("about-advantages")}
         onEdit={() => setActiveModal("about-advantages")}
         isActive={isSectionActive("about-advantages")}
-        onStatusToggle={() => toggleSectionStatus("about-advantages", "Raysteeds Advantage")}
+        onStatusToggle={() => toggleSectionStatus("about-advantages", "MABRIX Advantage")}
       >
         <div className="bg-slate-50 dark:bg-[#0c102c] p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-4">
           <SectionHeading
@@ -95,7 +95,7 @@ export default function AboutAdvantages() {
       <Modal
         isOpen={activeModal === "about-advantages"}
         onClose={() => setActiveModal(null)}
-        title="Edit The Raysteeds Advantage"
+        title="Edit The MABRIX Advantage"
         subtitle="Modify key differentiators, icons, and client benefit descriptions."
         icon={SparklesIcon}
         maxWidth="max-w-4xl"

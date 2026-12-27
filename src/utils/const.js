@@ -3,7 +3,7 @@ export const WEBSITE_URL = process.env.NEXT_PUBLIC_WEBSITE_URL || "http://localh
 export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5001";
 export const API_PREFIX = process.env.NEXT_PUBLIC_API_PREFIX || "/api/v1";
 export const API_URL = `${API_BASE_URL}${API_PREFIX}` || "http://localhost:5001/api/v1";
-export const S3_BASE_URL = process.env.NEXT_PUBLIC_S3_BASE_URL || "https://12785c208debd817e5ab8766b5b036d5.r2.cloudflarestorage.com/raysteeds-energy";
+export const S3_BASE_URL = process.env.NEXT_PUBLIC_S3_BASE_URL || "https://12785c208debd817e5ab8766b5b036d5.r2.cloudflarestorage.com/mabrix-media";
 export const CRM_LEAD_API_URL = process.env.NEXT_PUBLIC_CRM_LEAD_API_URL || "https://crmapi.cosmifycrm.com/api/v1/public/web-forms/bd385ec1bb808a78e0cac11b3774f416a44f3ebc5603ea77";
 export const WHATSAPP_HOSTS = ["wa.me", "api.whatsapp.com"];
 
@@ -194,8 +194,8 @@ export const UTM_CAMPAIGN_KEYS = [
 ];
 
 export const UTM_STORAGE_KEYS = {
-  FIRST_TOUCH: "raysteeds_utm_first",
-  LAST_TOUCH: "raysteeds_utm_last",
+  FIRST_TOUCH: "mabrix_utm_first",
+  LAST_TOUCH: "mabrix_utm_last",
 };
 
 export const UTM_DEFAULTS = {

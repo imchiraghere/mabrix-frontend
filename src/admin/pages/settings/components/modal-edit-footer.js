@@ -303,13 +303,13 @@ export default function ModalEditFooter({ isOpen, data, onSave, onClose }) {
                 label="Company / Brand Title"
                 value={footer.logo_title || ""}
                 onChange={(e) => handleField("logo_title", e.target.value)}
-                placeholder="About Company / RAYSTEEDS ENERGY"
+                placeholder="About Company / MABRIX DIGITAL CONNECT"
               />
               <Input
                 label="Giant Background Watermark"
                 value={footer.watermarkText || ""}
                 onChange={(e) => handleField("watermarkText", e.target.value)}
-                placeholder="RAYSTEEDS"
+                placeholder="MABRIX"
                 hint="Renders in subtle giant lettering across the bottom footer"
               />
             </div>
@@ -320,7 +320,7 @@ export default function ModalEditFooter({ isOpen, data, onSave, onClose }) {
               rows={3}
               value={footer.aboutBlurb || ""}
               onChange={(e) => handleField("aboutBlurb", e.target.value)}
-              placeholder="At Raysteeds Energy, we are deeply committed to combating climate change..."
+              placeholder="At MABRIX Digital Connect, we are deeply committed to combating climate change..."
             />
 
             <Input
@@ -333,7 +333,7 @@ export default function ModalEditFooter({ isOpen, data, onSave, onClose }) {
               label="Official Copyright Notice"
               value={footer.copyright || ""}
               onChange={(e) => handleField("copyright", e.target.value)}
-              placeholder="© 2026 Raysteeds Energy Private Limited. All Rights Reserved."
+              placeholder="© 2026 MABRIX Digital Connect. All Rights Reserved."
             />
           </div>
         </Modal.Section>

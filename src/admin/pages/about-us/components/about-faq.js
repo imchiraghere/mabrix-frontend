@@ -122,7 +122,7 @@ export default function AboutFaq() {
                 <FormikInput
                   name="title_dark"
                   label="Heading Dark Prefix"
-                  placeholder="e.g. About Raysteeds Energy"
+                  placeholder="e.g. About MABRIX Digital Connect"
                   required
                 />
                 <FormikInput
@@ -200,7 +200,7 @@ export default function AboutFaq() {
                         onChange={(e) =>
                           setFieldValue(`items.${idx}.question`, e.target.value)
                         }
-                        placeholder="e.g. Is Raysteeds Energy an official registered solar company?"
+                        placeholder="e.g. Is MABRIX Digital Connect an official registered solar company?"
                         className="!py-1.5 !text-xs font-medium"
                       />
 

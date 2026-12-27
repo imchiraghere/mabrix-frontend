@@ -35,8 +35,8 @@ export default function LoginCard() {
           {/* White background logo box as requested */}
           <div className="relative w-16 h-16 rounded-2xl bg-white border border-slate-200 p-2.5 flex items-center justify-center shadow-lg">
             <img
-              src="/assets/images/logo/logo.png"
-              alt="Raysteeds Energy"
+              src="/assets/images/logo/mabrix-logo.png"
+              alt="MABRIX Digital Connect"
               className="w-full h-full object-contain"
             />
           </div>
@@ -46,11 +46,11 @@ export default function LoginCard() {
         </div>
 
         <h1 className="text-xl font-black text-white tracking-wider">
-          RAYSTEEDS <span className="text-amber-400">ENERGY</span>
+          MABRIX <span className="text-amber-400">DIGITAL</span>
         </h1>
         <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mt-1 flex items-center gap-1.5">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          Solar Admin Portal
+          Admin Portal
         </span>
       </div>
 
@@ -144,7 +144,7 @@ export default function LoginCard() {
       <div className="mt-5 pt-4 border-t border-[#1b2354] flex justify-center text-center">
         <span className="text-[10px] text-slate-400 flex items-center gap-1 font-medium">
           <ShieldCheckIcon size={11} className="text-emerald-400" />
-          Raysteeds Energy • Solar Operations Gateway
+          MABRIX Digital Connect • Admin Gateway
         </span>
       </div>
     </div>

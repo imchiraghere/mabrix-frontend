@@ -237,7 +237,7 @@ export default function ProfilePage() {
                       name="email"
                       label="Corporate Email Address"
                       type="email"
-                      placeholder="admin@raysteedsenergy.com"
+                      placeholder="admin@mabrixdigital.com"
                       required
                     />
                   </div>

@@ -86,7 +86,7 @@ const CareerCulture = () => {
           {({ values }) => (
             <Form className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <FormikInput name="tag_title" label="Tag Title" placeholder="Life at Raysteeds" />
+                <FormikInput name="tag_title" label="Tag Title" placeholder="Life at MABRIX" />
                 <FormikInput name="title_dark" label="Title (Primary)" placeholder="Why Build Your" />
                 <FormikInput name="title_light" label="Title (Highlighted)" placeholder="Career Here" />
                 <FormikInput name="desc" label="Description" />

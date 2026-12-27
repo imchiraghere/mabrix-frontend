@@ -17,7 +17,7 @@ const getWebsiteOrigin = () => {
   if (typeof window !== "undefined") {
     return window.location.origin;
   }
-  return (WEBSITE_URL || "https://www.raysteedsenergy.com").replace(/\/+$/, "");
+  return (WEBSITE_URL || "https://www.mabrixdigital.com").replace(/\/+$/, "");
 };
 
 const extractRawKey = (fileKey) => {

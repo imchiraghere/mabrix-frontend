@@ -6,10 +6,10 @@ export const API_PREFIX = process.env.NEXT_PUBLIC_API_PREFIX || "/api/v1";
 export const S3_BASE_URL = process.env.NEXT_PUBLIC_S3_BASE_URL || "";
 
 export const STORAGE_KEYS = {
-  TOKEN: "raysteeds_admin_token",
-  USER: "raysteeds_admin_user",
-  TEAM_MEMBERS: "raysteeds_team_members",
-  THEME: "raysteeds_theme",
+  TOKEN: "mabrix_admin_token",
+  USER: "mabrix_admin_user",
+  TEAM_MEMBERS: "mabrix_team_members",
+  THEME: "mabrix_theme",
 };
 
 export const TOAST_TYPE = {

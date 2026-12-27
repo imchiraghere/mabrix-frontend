@@ -51,14 +51,14 @@ export default function AnalyticsScripts() {
       <>
         {ga4Id && (
         <Script
-          id="raysteeds-ga4-src"
+          id="mabrix-ga4-src"
           strategy="afterInteractive"
           src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}
         />
         )}
         {ga4Id && (
         <Script
-          id="raysteeds-ga4-init"
+          id="mabrix-ga4-init"
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
@@ -73,7 +73,7 @@ export default function AnalyticsScripts() {
 
         {gtmId && (
         <Script
-          id="raysteeds-gtm-init"
+          id="mabrix-gtm-init"
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
@@ -89,7 +89,7 @@ export default function AnalyticsScripts() {
 
         {metaPixelId && (
         <Script
-          id="raysteeds-meta-pixel"
+          id="mabrix-meta-pixel"
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
@@ -110,7 +110,7 @@ export default function AnalyticsScripts() {
 
         {clarityId && (
         <Script
-          id="raysteeds-clarity"
+          id="mabrix-clarity"
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `

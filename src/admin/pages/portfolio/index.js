@@ -61,8 +61,8 @@ const PortfolioPage = () => {
             onSave={(updatedSeo) => updateSection("seo", updatedSeo)}
             isActive={isSectionActive("seo")}
             onStatusToggle={() => toggleSectionStatus("seo", "Portfolio SEO")}
-            defaultTitle="Our Solar Portfolio & Installations | Raysteeds Energy"
-            defaultDescription="Explore 500+ verified rooftop solar, commercial shed, and industrial solar projects executed with turnkey engineering excellence by Raysteeds Energy across Uttarakhand and North India."
+            defaultTitle="Our Solar Portfolio & Installations | MABRIX Digital Connect"
+            defaultDescription="Explore 500+ verified rooftop solar, commercial shed, and industrial solar projects executed with turnkey engineering excellence by MABRIX Digital Connect across Uttarakhand and North India."
           />
           <PortfolioBanner />
           <PortfolioGrid />

@@ -456,7 +456,7 @@ export default function SchemeEditorModal() {
                       <FormikInput
                         name="overview.apply_text"
                         label="Apply Button Text"
-                        placeholder="e.g. Apply via Raysteeds"
+                        placeholder="e.g. Apply via MABRIX"
                       />
                     </div>
 
@@ -596,7 +596,7 @@ export default function SchemeEditorModal() {
                           rows={2}
                           name="eligibility.card_desc"
                           label="Overlay Card Description"
-                          placeholder="e.g. Free pre-screening by Raysteeds solar team"
+                          placeholder="e.g. Free pre-screening by MABRIX solar team"
                         />
                       </div>
                     </div>
@@ -802,7 +802,7 @@ export default function SchemeEditorModal() {
                       rows={2}
                       name="documents.cta.desc"
                       label="Banner Description"
-                      placeholder="e.g. Raysteeds specialists provide free pre-screening to eliminate portal delays."
+                      placeholder="e.g. MABRIX specialists provide free pre-screening to eliminate portal delays."
                     />
                   </SectionBlock>
                 </>
@@ -947,7 +947,7 @@ export default function SchemeEditorModal() {
                       <FormikInput
                         name="process.cta.btn_text"
                         label="Button Text"
-                        placeholder="e.g. Apply with Raysteeds"
+                        placeholder="e.g. Apply with MABRIX"
                       />
                       <FormikInput
                         name="process.cta.btn_link"
@@ -1035,7 +1035,7 @@ export default function SchemeEditorModal() {
                                 <FormikInput
                                   name={`benefits.items[${idx}].badge`}
                                   label="Top Right Badge"
-                                  placeholder="e.g. Raysteeds Empanelled"
+                                  placeholder="e.g. MABRIX Empanelled"
                                 />
                                 <FormikInput
                                   name={`benefits.items[${idx}].tag`}
@@ -1110,7 +1110,7 @@ export default function SchemeEditorModal() {
                     subtitle="Tag badge, dual-tone heading, and subtitle for SchemeHighlights."
                     tagPlaceholder="e.g. Scheme Framework"
                     darkPlaceholder="e.g. Why Choose"
-                    lightPlaceholder="e.g. Raysteeds?"
+                    lightPlaceholder="e.g. MABRIX?"
                     descPlaceholder="End-to-end compliance, MNRE hardware, and fast approvals..."
                   />
 
@@ -1262,7 +1262,7 @@ export default function SchemeEditorModal() {
                   <FormikInput
                     name="seo.meta_title"
                     label="Meta Page Title"
-                    placeholder="e.g. PM Surya Ghar Muft Bijli Yojana | Raysteeds Energy"
+                    placeholder="e.g. PM Surya Ghar Muft Bijli Yojana | MABRIX Digital Connect"
                   />
 
                   <FormikInput
@@ -1270,7 +1270,7 @@ export default function SchemeEditorModal() {
                     rows={3}
                     name="seo.meta_description"
                     label="Meta Page Description"
-                    placeholder="e.g. Apply for PM Surya Ghar solar subsidy in Uttarakhand with Raysteeds Energy..."
+                    placeholder="e.g. Apply for PM Surya Ghar solar subsidy in Uttarakhand with MABRIX Digital Connect..."
                   />
 
                   <FormikInput

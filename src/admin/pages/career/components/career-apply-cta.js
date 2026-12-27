@@ -68,10 +68,10 @@ const CareerApplyCta = () => {
               <FormikInput name="tag_title" label="Tag Title" placeholder="Send Your CV" />
               <FormikInput name="title_dark" label="Title (Primary)" placeholder="Ready to Grow" />
               <FormikInput name="title_light" label="Title (Highlighted)" placeholder="With Us?" />
-              <FormikInput name="email" label="HR Email Address" placeholder="hr@raysteedsenergy.com" />
+              <FormikInput name="email" label="HR Email Address" placeholder="hr@mabrixdigital.com" />
               <FormikInput name="timing" label="Office Timing" placeholder="Mon – Sat • 9:30 AM – 6:30 PM" />
               <FormikInput name="address" label="Location" placeholder="Dehradun, Uttarakhand" />
-              <FormikInput name="subject" label="Default Email Subject" placeholder="Career Application - Raysteeds Energy" />
+              <FormikInput name="subject" label="Default Email Subject" placeholder="Career Application - MABRIX Digital Connect" />
               <FormikInput name="button_text" label="Button Text" placeholder="Send CV via Email" />
             </div>
 

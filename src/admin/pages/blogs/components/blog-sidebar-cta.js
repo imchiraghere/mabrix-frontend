@@ -98,7 +98,7 @@ export default function BlogSidebarCta() {
                   rows={2}
                   name="desc"
                   label="Description Copy"
-                  placeholder="e.g. Raysteeds Energy handles site assessments, technical sanctioning..."
+                  placeholder="e.g. MABRIX Digital Connect handles site assessments, technical sanctioning..."
                 />
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">

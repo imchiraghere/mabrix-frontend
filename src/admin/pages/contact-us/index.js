@@ -65,8 +65,8 @@ const PageContactUs = () => {
             onSave={(updatedSeo) => updateSection("seo", updatedSeo)}
             isActive={isSectionActive("seo")}
             onStatusToggle={() => toggleSectionStatus("seo", "Contact Us SEO")}
-            defaultTitle="Contact Us | Solar Solutions & Subsidies | Raysteeds Energy"
-            defaultDescription="Connect with Raysteeds Energy Private Limited in Dehradun, Uttarakhand. Call +91-7830777735 or visit our corporate office at Indira Nagar, Vasant Vihar for rooftop solar installations and subsidies."
+            defaultTitle="Contact Us | Solar Solutions & Subsidies | MABRIX Digital Connect"
+            defaultDescription="Connect with MABRIX Digital Connect in Dehradun, Uttarakhand. Call +91-7830777735 or visit our corporate office at Indira Nagar, Vasant Vihar for rooftop solar installations and subsidies."
           />
           <ContactBanner />
           <ContactHighlights />

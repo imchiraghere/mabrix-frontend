@@ -221,14 +221,14 @@ function MetaSocialTab({ global: g, errors, onChange }) {
               <span className="text-[10px] font-bold text-slate-400">{titleLen}/60 chars</span>
             </div>
             <Input
-              placeholder="Raysteeds Energy Private Limited | Solar Power Solutions"
+              placeholder="MABRIX Digital Connect | Solar Power Solutions"
               value={g.defaultTitle || ""}
               onChange={(e) => onChange("defaultTitle", e.target.value)}
             />
           </div>
           <Input
             label="Site Name (og:site_name)"
-            placeholder="Raysteeds Energy Private Limited"
+            placeholder="MABRIX Digital Connect"
             value={g.siteName || ""}
             onChange={(e) => onChange("siteName", e.target.value)}
           />
@@ -266,7 +266,7 @@ function MetaSocialTab({ global: g, errors, onChange }) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           <Input
             label="Canonical Base URL"
-            placeholder="https://www.raysteedsenergy.com"
+            placeholder="https://www.mabrixdigital.com"
             hint="The address visitors end up on (with www if your site redirects to it)."
             error={errors["global.canonicalBase"]}
             value={g.canonicalBase || ""}
@@ -274,7 +274,7 @@ function MetaSocialTab({ global: g, errors, onChange }) {
           />
           <Input
             label="Twitter / X Handle"
-            placeholder="@raysteedsenergy"
+            placeholder="@mabrixenergy"
             value={g.twitterHandle || ""}
             onChange={(e) => onChange("twitterHandle", e.target.value)}
           />

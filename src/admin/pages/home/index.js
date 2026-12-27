@@ -73,7 +73,7 @@ const PageHome = () => {
             onSave={(updatedSeo) => updateSection("seo", updatedSeo)}
             isActive={isSectionActive("seo")}
             onStatusToggle={() => toggleSectionStatus("seo", "Homepage SEO")}
-            defaultTitle="Raysteeds Energy | Clean Solar Power Solutions"
+            defaultTitle="MABRIX Digital Connect | Clean Solar Power Solutions"
             defaultDescription="We design, build and commission rooftop, ground-mount, hybrid and open access solar plants. Govt-approved Solar EPC company in Dehradun."
           />
           <HeroBanner />

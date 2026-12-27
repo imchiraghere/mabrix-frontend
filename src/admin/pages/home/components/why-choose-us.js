@@ -99,7 +99,7 @@ import {
                 <FormikInput
                   name="tag_title"
                   label="Section Tag Title"
-                  placeholder="e.g. Why choose Raysteeds Energy"
+                  placeholder="e.g. Why choose MABRIX Digital Connect"
                   isRequired
                 />
 

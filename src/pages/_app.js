@@ -114,8 +114,8 @@ App.getInitialProps = async ({ Component, ctx }) => {
 
   let settings = null;
   if (typeof window === "undefined") {
-    if (ctx?.req?.__raysteedsSettings !== undefined) {
-      settings = ctx.req.__raysteedsSettings;
+    if (ctx?.req?.__mabrixSettings !== undefined) {
+      settings = ctx.req.__mabrixSettings;
     } else {
       try {
         const res = await getSettings();
@@ -123,7 +123,7 @@ App.getInitialProps = async ({ Component, ctx }) => {
       } catch {
         settings = null;
       }
-      if (ctx?.req) ctx.req.__raysteedsSettings = settings;
+      if (ctx?.req) ctx.req.__mabrixSettings = settings;
     }
   } else {
     settings = clientSettings;

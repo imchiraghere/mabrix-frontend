@@ -43,7 +43,7 @@ const renderPhotoSequenceCard = (item, index, meta) => {
     >
       <RenderImage
         fileKey={item.image}
-        alt={item.title || "Raysteeds Moment"}
+        alt={item.title || "MABRIX Moment"}
         loading="lazy"
         className="w-full h-full object-cover pointer-events-none transition-transform duration-500 group-hover:scale-105"
       />
@@ -57,7 +57,7 @@ const renderPhotoSequenceCard = (item, index, meta) => {
           </span>
           <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-900/80 backdrop-blur-md border border-white/20 text-white text-[11px] font-semibold shadow-md truncate">
             <SunIcon size={11} className="text-amber-400 shrink-0" />
-            <span className="truncate">{item.subtitle || "Raysteeds"}</span>
+            <span className="truncate">{item.subtitle || "MABRIX"}</span>
           </span>
         </div>
 

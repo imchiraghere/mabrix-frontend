@@ -283,7 +283,7 @@ export const getInitialEnergyAsAService = (data = {}) => {
       ideal_icon: str(item?.ideal_icon),
     })),
     model_heading: str(src.model_heading),
-    raysteeds_steps: list(src.raysteeds_steps).map((step) => ({
+    mabrix_steps: list(src.mabrix_steps).map((step) => ({
       title: str(step?.title),
       desc: str(step?.desc),
       icon: str(step?.icon),

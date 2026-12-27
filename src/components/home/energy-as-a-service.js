@@ -31,8 +31,8 @@ const EnergyAsAServiceSection = ({ data }) => {
   if (!data) return null;
 
   const solutions = Array.isArray(data.solutions) ? data.solutions : [];
-  const raysteedsSteps = Array.isArray(data.raysteeds_steps)
-    ? data.raysteeds_steps
+  const mabrixSteps = Array.isArray(data.mabrix_steps)
+    ? data.mabrix_steps
     : [];
   const customerSteps = Array.isArray(data.customer_steps)
     ? data.customer_steps
@@ -240,9 +240,9 @@ const EnergyAsAServiceSection = ({ data }) => {
         )
         }
 
-        {/* Bottom Section: The Raysteeds EaaS Model */}
+        {/* Bottom Section: The MABRIX EaaS Model */}
         {(data.model_heading ||
-          raysteedsSteps.length > 0 ||
+          mabrixSteps.length > 0 ||
           customerSteps.length > 0) && (
             <div className="relative rounded-3xl border border-slate-200/90 bg-white shadow-xs pb-6 px-4 sm:px-6 pt-0">
               {data.model_heading && (
@@ -259,9 +259,9 @@ const EnergyAsAServiceSection = ({ data }) => {
 
               <div className="mt-6 flex flex-col xl:flex-row items-center justify-between gap-6 xl:gap-3">
                 {/* Left Lifecycle Circles */}
-                {raysteedsSteps.length > 0 && (
+                {mabrixSteps.length > 0 && (
                   <div className="w-full xl:flex-[1.2] grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-2">
-                    {raysteedsSteps.map((step, idx) => (
+                    {mabrixSteps.map((step, idx) => (
                       <div
                         key={step.id || step.title || idx}
                         className="relative flex flex-col items-center text-center px-1"
@@ -282,7 +282,7 @@ const EnergyAsAServiceSection = ({ data }) => {
                           </p>
                         )}
 
-                        {idx < raysteedsSteps.length - 1 && (
+                        {idx < mabrixSteps.length - 1 && (
                           <ChevronsRightIcon
                             size={17}
                             className="hidden sm:block text-amber-500 absolute -right-2.5 top-4 pointer-events-none"

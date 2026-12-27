@@ -1,4 +1,4 @@
-# Raysteeds Energy Private Limited
+# MABRIX Digital Connect
 
 Modern, high-performance solar energy web application built with **Next.js (Pages Router)**, **Tailwind CSS v4**, and **Swiper**.
 

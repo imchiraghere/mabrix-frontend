@@ -174,7 +174,7 @@ const TestimonialsSlider = () => {
                   rows={2}
                   name="desc"
                   label="Description Narrative"
-                  placeholder="e.g. Hear directly from homeowners and commercial businesses who switched to rooftop solar with Raysteeds Energy."
+                  placeholder="e.g. Hear directly from homeowners and commercial businesses who switched to rooftop solar with MABRIX Digital Connect."
                 />
 
                 <FormikInput

@@ -783,7 +783,7 @@ export default function BlogDetailEditor({
                         <FormikInput
                           name="author_role"
                           label="Author Role / Designation"
-                          placeholder="e.g. Senior Solar Project Engineer, Raysteeds Energy"
+                          placeholder="e.g. Senior Solar Project Engineer, MABRIX Digital Connect"
                         />
                       </div>
 
@@ -859,7 +859,7 @@ export default function BlogDetailEditor({
                         rows={2}
                         name="sidebar_cta.desc"
                         label="Card Description"
-                        placeholder="e.g. Raysteeds Energy handles site assessments, technical sanctioning..."
+                        placeholder="e.g. MABRIX Digital Connect handles site assessments, technical sanctioning..."
                       />
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <FormikInput
@@ -896,7 +896,7 @@ export default function BlogDetailEditor({
                       <FormikInput
                         name="seo.meta_title"
                         label="Meta Page Title"
-                        placeholder="e.g. Amazing Benefits of Installing Solar Panels at Home | Raysteeds Energy"
+                        placeholder="e.g. Amazing Benefits of Installing Solar Panels at Home | MABRIX Digital Connect"
                       />
 
                       <FormikInput

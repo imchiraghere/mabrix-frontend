@@ -194,7 +194,7 @@ export const INITIAL_TEAM_MEMBERS = [
   {
     id: "user-1",
     name: "Admin Officer",
-    email: "admin@raysteedsenergy.com",
+    email: "admin@mabrixdigital.com",
     phone: "+91 97600 12345",
     role: "SUPER_ADMIN",
     designation: "Chief Operations Officer",
@@ -206,7 +206,7 @@ export const INITIAL_TEAM_MEMBERS = [
   {
     id: "user-2",
     name: "Rohit Negi",
-    email: "rohit.seo@raysteedsenergy.com",
+    email: "rohit.seo@mabrixdigital.com",
     phone: "+91 98971 11223",
     role: "SEO_SPECIALIST",
     designation: "SEO & Growth Lead",
@@ -218,7 +218,7 @@ export const INITIAL_TEAM_MEMBERS = [
   {
     id: "user-3",
     name: "Priya Sharma",
-    email: "priya.content@raysteedsenergy.com",
+    email: "priya.content@mabrixdigital.com",
     phone: "+91 94120 77889",
     role: "CONTENT_EDITOR",
     designation: "Content & Media Manager",
@@ -230,7 +230,7 @@ export const INITIAL_TEAM_MEMBERS = [
   {
     id: "user-4",
     name: "Vikas Rawat",
-    email: "vikas.leads@raysteedsenergy.com",
+    email: "vikas.leads@mabrixdigital.com",
     phone: "+91 97600 44556",
     role: "LEAD_MANAGER",
     designation: "Sales Executive",
@@ -242,7 +242,7 @@ export const INITIAL_TEAM_MEMBERS = [
   {
     id: "user-5",
     name: "Anjali Mehta",
-    email: "anjali.audit@raysteedsenergy.com",
+    email: "anjali.audit@mabrixdigital.com",
     phone: "+91 98970 99887",
     role: "VIEWER",
     designation: "Compliance Auditor",

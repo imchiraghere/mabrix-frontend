@@ -62,7 +62,7 @@ const MomentsHeaderModal = () => {
               <FormikInput
                 name="title_dark"
                 label="Heading (Primary Text)"
-                placeholder="e.g. Life at Raysteeds &"
+                placeholder="e.g. Life at MABRIX &"
                 required
               />
               <FormikInput

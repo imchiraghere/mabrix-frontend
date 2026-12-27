@@ -47,7 +47,7 @@ const AboutSection = () => {
     <>
       <Accordion
         index={4}
-        title="About Raysteeds Section & Company Profile"
+        title="About MABRIX Section & Company Profile"
         subtitle="Brand card, feature images, narrative copy, core values, and brochure download actions."
         icon={Building2Icon}
         isOpen={openAccordion === ABOUT_SECTION}
@@ -145,7 +145,7 @@ const AboutSection = () => {
       <Modal
         isOpen={activeModal === ABOUT_SECTION}
         onClose={() => setActiveModal(null)}
-        title="Edit About Raysteeds Section"
+        title="Edit About MABRIX Section"
         subtitle="Modify brand showcase media, headlines, feature images, core values, and CTA buttons."
         icon={Building2Icon}
       >
@@ -159,7 +159,7 @@ const AboutSection = () => {
               <FormikInput
                 name="tag_title"
                 label="Section Tag Title"
-                placeholder="e.g. About Raysteeds Energy"
+                placeholder="e.g. About MABRIX Digital Connect"
                 isRequired
               />
 
@@ -183,7 +183,7 @@ const AboutSection = () => {
                 rows={3}
                 name="desc"
                 label="Company Profile Narrative"
-                placeholder="Raysteeds Energy Pvt. Ltd. is committed to fighting climate change..."
+                placeholder="MABRIX Digital Connect is committed to fighting climate change..."
                 isRequired
               />
 

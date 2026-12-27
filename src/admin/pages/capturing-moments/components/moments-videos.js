@@ -78,7 +78,7 @@ const renderVideoSequenceCard = (item, index) => (
         </span>
         <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-900/85 backdrop-blur-md border border-white/20 text-white text-[11px] font-semibold shadow-md truncate">
           <SunIcon size={11} className="text-amber-400 shrink-0" />
-          <span className="truncate">{item.subtitle || "Raysteeds"}</span>
+          <span className="truncate">{item.subtitle || "MABRIX"}</span>
         </span>
       </div>
 

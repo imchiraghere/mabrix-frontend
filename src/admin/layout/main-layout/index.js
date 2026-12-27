@@ -13,7 +13,7 @@ export default function MainLayout({ children }) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [sidebarWidth, setSidebarWidth] = useState(() => {
     try {
-      const saved = localStorage.getItem("raysteeds_sidebar_width");
+      const saved = localStorage.getItem("mabrix_sidebar_width");
       const num = saved ? parseInt(saved, 10) : DEFAULT_SIDEBAR_WIDTH;
       return num >= MIN_SIDEBAR_WIDTH && num <= MAX_SIDEBAR_WIDTH ? num : DEFAULT_SIDEBAR_WIDTH;
     } catch {
@@ -55,7 +55,7 @@ export default function MainLayout({ children }) {
     const clamped = Math.max(MIN_SIDEBAR_WIDTH, Math.min(clientX, MAX_SIDEBAR_WIDTH));
     setSidebarWidth(clamped);
     try {
-      localStorage.setItem("raysteeds_sidebar_width", clamped.toString());
+      localStorage.setItem("mabrix_sidebar_width", clamped.toString());
     } catch {
       // ignore
     }
