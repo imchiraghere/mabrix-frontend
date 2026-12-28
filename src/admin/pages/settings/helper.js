@@ -6,16 +6,65 @@ export const getBlankHeaderPage = () => ({
   url: "",
   badge: "",
   has_subcategory: false,
+  submenu_layout: "mega",
+  submenu_footer_text: "",
+  submenu_footer_cta_text: "View all services",
+  submenu_footer_cta_url: "/products",
   subcategories: [],
 });
 
-export const getBlankSubcategory = () => ({
-  id: `sub-${Date.now()}`,
+export const getBlankSubcategory = (group = "") => ({
+  id: `sub-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+  group,
   title: "",
   desc: "",
   url: "",
   badge: "",
 });
+
+export const SUBMENU_LAYOUT_OPTIONS = [
+  {
+    value: "mega",
+    label: "Mega Menu (Group-wise)",
+    description: "Multi-column grouped panel with bottom summary & View All link",
+  },
+  {
+    value: "list",
+    label: "Simple List Dropdown",
+    description: "Compact single-column vertical dropdown list",
+  },
+];
+
+export const MEGA_MENU_SAMPLE_SUBCATEGORIES = [
+  { id: "sub-seo", group: "Search & Organic", title: "Search Engine Optimization", desc: "Technical, local & organic growth", url: "/products/seo" },
+  { id: "sub-local-seo", group: "Search & Organic", title: "Local SEO", desc: "Maps & regional visibility", url: "/products/local-seo" },
+  { id: "sub-tech-seo", group: "Search & Organic", title: "Technical SEO", desc: "Speed, schema & crawlability", url: "/products/technical-seo" },
+  { id: "sub-content", group: "Search & Organic", title: "Content Marketing", desc: "Authority & demand generation", url: "/products/content-marketing" },
+  { id: "sub-ppc", group: "Paid Acquisition", title: "Google Ads & PPC", desc: "High-intent search campaigns", url: "/products/google-ads-ppc" },
+  { id: "sub-meta", group: "Paid Acquisition", title: "Meta Ads", desc: "Facebook & Instagram growth", url: "/products/meta-ads" },
+  { id: "sub-web", group: "Web & Commerce", title: "Website Design & Development", desc: "Conversion-focused platforms", url: "/products/website-design-development" },
+  { id: "sub-ecom", group: "Web & Commerce", title: "E-commerce Development", desc: "Online stores built to scale", url: "/products/ecommerce-development" },
+  { id: "sub-social", group: "Creative & Brand", title: "Social Media Marketing", desc: "Audience & brand engagement", url: "/products/social-media-marketing" },
+  { id: "sub-brand", group: "Creative & Brand", title: "Branding & Graphic Design", desc: "Distinctive visual identity", url: "/products/branding-graphic-design" },
+  { id: "sub-email", group: "Strategy & Retention", title: "Email Marketing & Lifecycle", desc: "Automated nurture & retention", url: "/products/email-marketing" },
+  { id: "sub-cro", group: "Strategy & Retention", title: "Conversion Rate Optimization", desc: "A/B testing & funnel lift", url: "/products/cro" },
+  { id: "sub-strategy", group: "Strategy & Retention", title: "Digital Strategy & Consulting", desc: "Full-funnel growth roadmap", url: "/products/digital-strategy" },
+];
+
+export const groupSubcategories = (subcategories = []) => {
+  const groups = [];
+  const map = new Map();
+  (Array.isArray(subcategories) ? subcategories : []).forEach((item, idx) => {
+    const groupName = String(item?.group || "").trim() || "Services";
+    if (!map.has(groupName)) {
+      const entry = { name: groupName, items: [] };
+      map.set(groupName, entry);
+      groups.push(entry);
+    }
+    map.get(groupName).items.push({ ...item, _index: idx });
+  });
+  return groups;
+};
 
 export const getBlankFooterLink = () => ({
   title: "",

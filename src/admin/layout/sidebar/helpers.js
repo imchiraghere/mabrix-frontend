@@ -69,6 +69,11 @@ export const MENU_CATEGORIES = [
         path: "/admin/pages",
         icon: FileTextIcon,
       },
+      {
+        label: "Pop-ups",
+        path: "/admin/popups",
+        icon: StarIcon,
+      },
     ],
   },
   {

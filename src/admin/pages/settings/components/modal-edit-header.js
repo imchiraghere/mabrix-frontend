@@ -21,12 +21,16 @@ import Modal from "../../../components/modal";
 import Button from "../../../components/button";
 import Input from "../../../components/input";
 import ToggleSwitch from "../../../components/toggle";
+import Select from "../../../components/select";
 import { IconSelector } from "../../../components/icon-selector";
 import { useConfirmModal } from "../../../components/confirm-modal";
 import {
   getBlankHeaderPage,
   getBlankSubcategory,
   getInitialHeader,
+  groupSubcategories,
+  MEGA_MENU_SAMPLE_SUBCATEGORIES,
+  SUBMENU_LAYOUT_OPTIONS,
 } from "../helper";
 import {
   SaveIcon,
@@ -162,15 +166,85 @@ export default function ModalEditHeader({ isOpen, data, onSave, onClose }) {
     }
   };
 
-  const handleAddSubcategory = (pageIdx) => {
-    const newSub = getBlankSubcategory();
+  const handleAddSubcategory = (pageIdx, groupName = "") => {
+    const newSub = getBlankSubcategory(groupName);
     setHeader((prev) => {
       const updatedPages = [...prev.pages];
       const curPage = updatedPages[pageIdx];
+      const nextSubs = [...(curPage.subcategories || []), newSub];
       updatedPages[pageIdx] = {
         ...curPage,
-        subcategories: [...(curPage.subcategories || []), newSub],
-        items: [...(curPage.subcategories || []), newSub],
+        subcategories: nextSubs,
+        items: nextSubs,
+      };
+      return { ...prev, pages: updatedPages };
+    });
+  };
+
+  const handleAddGroup = (pageIdx) => {
+    const newGroupName = `New Group ${
+      groupSubcategories(header.pages[pageIdx]?.subcategories || []).length + 1
+    }`;
+    handleAddSubcategory(pageIdx, newGroupName);
+  };
+
+  const handleRenameGroup = (pageIdx, oldName, newName) => {
+    setHeader((prev) => {
+      const updatedPages = [...prev.pages];
+      const curPage = updatedPages[pageIdx];
+      const updatedSubs = (curPage.subcategories || []).map((sub) => {
+        const currentGroup = String(sub?.group || "").trim() || "Services";
+        return currentGroup === oldName ? { ...sub, group: newName } : sub;
+      });
+      updatedPages[pageIdx] = {
+        ...curPage,
+        subcategories: updatedSubs,
+        items: updatedSubs,
+      };
+      return { ...prev, pages: updatedPages };
+    });
+  };
+
+  const handleDeleteGroup = async (pageIdx, groupName) => {
+    const ok = await confirm({
+      title: "Remove Submenu Group",
+      message: `Remove group "${groupName}" and all links inside it?`,
+      confirmText: "Remove Group",
+      confirmVariant: "delete",
+    });
+    if (!ok) return;
+    setHeader((prev) => {
+      const updatedPages = [...prev.pages];
+      const curPage = updatedPages[pageIdx];
+      const updatedSubs = (curPage.subcategories || []).filter(
+        (sub) => (String(sub?.group || "").trim() || "Services") !== groupName
+      );
+      updatedPages[pageIdx] = {
+        ...curPage,
+        subcategories: updatedSubs,
+        items: updatedSubs,
+      };
+      return { ...prev, pages: updatedPages };
+    });
+  };
+
+  const handleLoadSampleGroups = (pageIdx) => {
+    setHeader((prev) => {
+      const updatedPages = [...prev.pages];
+      const curPage = updatedPages[pageIdx];
+      const seeded = MEGA_MENU_SAMPLE_SUBCATEGORIES.map((s) => ({ ...s }));
+      updatedPages[pageIdx] = {
+        ...curPage,
+        submenu_layout: "mega",
+        submenu_footer_text:
+          curPage.submenu_footer_text ||
+          "13 disciplines tailored for growing organizations",
+        submenu_footer_cta_text:
+          curPage.submenu_footer_cta_text || "View all services",
+        submenu_footer_cta_url:
+          curPage.submenu_footer_cta_url || curPage.url || "/products",
+        subcategories: seeded,
+        items: seeded,
       };
       return { ...prev, pages: updatedPages };
     });
@@ -427,98 +501,319 @@ export default function ModalEditHeader({ isOpen, data, onSave, onClose }) {
                       </div>
 
                       {/* Nested subcategory manager if has_subcategory is true */}
-                      {hasSubs && (
-                        <div className="mt-3 p-3 bg-white dark:bg-[#101438] border border-amber-500/25 rounded-xl space-y-2.5">
-                          <div className="flex items-center justify-between">
-                            <span className="text-xs font-bold text-amber-600 dark:text-amber-400">
-                              Subcategories / Dropdown Items ({page.subcategories?.length || 0})
-                            </span>
-                            <Button
-                              type="button"
-                              variant="outline"
-                              size="xs"
-                              leftIcon={<PlusIcon size={12} />}
-                              onClick={() => handleAddSubcategory(pageIdx)}
-                            >
-                              Add Subcategory
-                            </Button>
-                          </div>
+                      {hasSubs && (() => {
+                        const layoutMode =
+                          page.submenu_layout ||
+                          ((page.subcategories || []).some((s) => String(s?.group || "").trim())
+                            ? "mega"
+                            : "list");
+                        const groups = groupSubcategories(page.subcategories || []);
 
-                          <div className="space-y-2">
-                            {(page.subcategories || []).map((sub, subIdx) => (
-                              <div
-                                key={sub.id || subIdx}
-                                className="p-2.5 rounded-lg bg-slate-50 dark:bg-[#0c102c] border border-slate-200 dark:border-slate-700/80 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center"
-                              >
-                                <div className="sm:col-span-4">
-                                  <input
-                                    type="text"
-                                    value={sub.title || ""}
-                                    onChange={(e) =>
-                                      handleSubcategoryField(
-                                        pageIdx,
-                                        subIdx,
-                                        "title",
-                                        e.target.value
-                                      )
-                                    }
-                                    placeholder="Subcategory Title"
-                                    className="w-full text-xs font-bold px-2 py-1.5 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
-                                  />
-                                </div>
-                                <div className="sm:col-span-4">
-                                  <input
-                                    type="text"
-                                    value={sub.desc || ""}
-                                    onChange={(e) =>
-                                      handleSubcategoryField(
-                                        pageIdx,
-                                        subIdx,
-                                        "desc",
-                                        e.target.value
-                                      )
-                                    }
-                                    placeholder="Brief Description"
-                                    className="w-full text-[11px] px-2 py-1.5 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300"
-                                  />
-                                </div>
-                                <div className="sm:col-span-3">
-                                  <input
-                                    type="text"
-                                    value={sub.url || ""}
-                                    onChange={(e) =>
-                                      handleSubcategoryField(
-                                        pageIdx,
-                                        subIdx,
-                                        "url",
-                                        e.target.value
-                                      )
-                                    }
-                                    placeholder="URL Slug (/products/...)"
-                                    className="w-full text-[11px] font-mono px-2 py-1.5 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300"
-                                  />
-                                </div>
-                                <div className="sm:col-span-1 flex justify-end">
-                                  <button
+                        return (
+                          <div className="mt-3 p-3.5 bg-white dark:bg-[#101438] border border-amber-500/25 rounded-xl space-y-3.5">
+                            {/* Layout Mode + Footer Bar Settings */}
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-3 border-b border-slate-200/80 dark:border-slate-800">
+                              <Select
+                                label="Submenu Display Style"
+                                size="sm"
+                                searchable={false}
+                                value={layoutMode}
+                                onChange={(val) =>
+                                  handlePageField(pageIdx, "submenu_layout", val)
+                                }
+                                options={SUBMENU_LAYOUT_OPTIONS}
+                              />
+
+                              <div className="flex items-end justify-start sm:justify-end gap-2">
+                                {layoutMode === "mega" && (
+                                  <Button
                                     type="button"
-                                    onClick={() =>
-                                      handleDeleteSubcategory(
-                                        pageIdx,
-                                        subIdx,
-                                        sub.title
-                                      )
-                                    }
-                                    className="p-1 rounded text-rose-500 hover:bg-rose-100 dark:hover:bg-rose-950/60 cursor-pointer"
-                                    title="Delete subcategory"
+                                    variant="outline"
+                                    size="xs"
+                                    leftIcon={<SparklesIcon size={12} />}
+                                    onClick={() => handleLoadSampleGroups(pageIdx)}
                                   >
-                                    <Trash2Icon size={13} />
-                                  </button>
-                                </div>
+                                    Load 5 Sample Groups
+                                  </Button>
+                                )}
+                                <Button
+                                  type="button"
+                                  variant="primary"
+                                  size="xs"
+                                  leftIcon={<PlusIcon size={12} />}
+                                  onClick={() =>
+                                    layoutMode === "mega"
+                                      ? handleAddGroup(pageIdx)
+                                      : handleAddSubcategory(pageIdx)
+                                  }
+                                >
+                                  {layoutMode === "mega" ? "Add Group" : "Add Item"}
+                                </Button>
                               </div>
-                            ))}
+                            </div>
+
+                            {/* Mega menu footer bar configuration */}
+                            {layoutMode === "mega" && (
+                              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-2.5 rounded-lg bg-slate-50 dark:bg-[#0c102c] border border-slate-200/80 dark:border-slate-800">
+                                <Input
+                                  label="Footer Summary Text"
+                                  value={page.submenu_footer_text || ""}
+                                  onChange={(e) =>
+                                    handlePageField(
+                                      pageIdx,
+                                      "submenu_footer_text",
+                                      e.target.value
+                                    )
+                                  }
+                                  placeholder="13 disciplines tailored for..."
+                                />
+                                <Input
+                                  label="Footer Link Text"
+                                  value={page.submenu_footer_cta_text || ""}
+                                  onChange={(e) =>
+                                    handlePageField(
+                                      pageIdx,
+                                      "submenu_footer_cta_text",
+                                      e.target.value
+                                    )
+                                  }
+                                  placeholder="View all services"
+                                />
+                                <Input
+                                  label="Footer Link URL"
+                                  value={page.submenu_footer_cta_url || ""}
+                                  onChange={(e) =>
+                                    handlePageField(
+                                      pageIdx,
+                                      "submenu_footer_cta_url",
+                                      e.target.value
+                                    )
+                                  }
+                                  placeholder="/products"
+                                />
+                              </div>
+                            )}
+
+                            {/* Group-wise Editor */}
+                            {layoutMode === "mega" ? (
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-xs font-bold text-amber-600 dark:text-amber-400">
+                                    Submenu Groups ({groups.length} Groups •{" "}
+                                    {page.subcategories?.length || 0} Links)
+                                  </span>
+                                </div>
+
+                                {groups.map((grp, grpIdx) => (
+                                  <div
+                                    key={`${grp.name}-${grpIdx}`}
+                                    className="p-3 rounded-xl bg-slate-50 dark:bg-[#0c102c] border border-slate-200 dark:border-slate-700/80 space-y-2.5"
+                                  >
+                                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-200/70 dark:border-slate-800">
+                                      <div className="flex items-center gap-2 flex-1 min-w-0">
+                                        <span className="px-2 py-0.5 rounded-md bg-[#1b1969]/10 dark:bg-amber-500/15 text-[#1b1969] dark:text-amber-400 text-[10px] font-bold uppercase tracking-wider shrink-0">
+                                          Group {grpIdx + 1}
+                                        </span>
+                                        <input
+                                          type="text"
+                                          value={grp.name}
+                                          onChange={(e) =>
+                                            handleRenameGroup(
+                                              pageIdx,
+                                              grp.name,
+                                              e.target.value
+                                            )
+                                          }
+                                          placeholder="Group Title (e.g. Search & Organic)"
+                                          className="flex-1 min-w-0 text-xs font-extrabold px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:border-amber-500 focus:outline-none"
+                                        />
+                                      </div>
+
+                                      <div className="flex items-center gap-1.5 shrink-0">
+                                        <Button
+                                          type="button"
+                                          variant="outline"
+                                          size="xs"
+                                          leftIcon={<PlusIcon size={11} />}
+                                          onClick={() =>
+                                            handleAddSubcategory(pageIdx, grp.name)
+                                          }
+                                        >
+                                          Add Link
+                                        </Button>
+                                        <button
+                                          type="button"
+                                          onClick={() =>
+                                            handleDeleteGroup(pageIdx, grp.name)
+                                          }
+                                          className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-100 dark:hover:bg-rose-950/60 cursor-pointer"
+                                          title="Delete group"
+                                        >
+                                          <Trash2Icon size={13} />
+                                        </button>
+                                      </div>
+                                    </div>
+
+                                    <div className="space-y-1.5">
+                                      {grp.items.map((sub) => {
+                                        const subIdx = sub._index;
+                                        return (
+                                          <div
+                                            key={sub.id || subIdx}
+                                            className="p-2 rounded-lg bg-white dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center"
+                                          >
+                                            <div className="sm:col-span-4">
+                                              <input
+                                                type="text"
+                                                value={sub.title || ""}
+                                                onChange={(e) =>
+                                                  handleSubcategoryField(
+                                                    pageIdx,
+                                                    subIdx,
+                                                    "title",
+                                                    e.target.value
+                                                  )
+                                                }
+                                                placeholder="Link Title"
+                                                className="w-full text-xs font-bold px-2 py-1.5 rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white"
+                                              />
+                                            </div>
+                                            <div className="sm:col-span-4">
+                                              <input
+                                                type="text"
+                                                value={sub.url || ""}
+                                                onChange={(e) =>
+                                                  handleSubcategoryField(
+                                                    pageIdx,
+                                                    subIdx,
+                                                    "url",
+                                                    e.target.value
+                                                  )
+                                                }
+                                                placeholder="/products/seo"
+                                                className="w-full text-[11px] font-mono px-2 py-1.5 rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300"
+                                              />
+                                            </div>
+                                            <div className="sm:col-span-3">
+                                              <input
+                                                type="text"
+                                                value={sub.desc || ""}
+                                                onChange={(e) =>
+                                                  handleSubcategoryField(
+                                                    pageIdx,
+                                                    subIdx,
+                                                    "desc",
+                                                    e.target.value
+                                                  )
+                                                }
+                                                placeholder="Optional note"
+                                                className="w-full text-[11px] px-2 py-1.5 rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300"
+                                              />
+                                            </div>
+                                            <div className="sm:col-span-1 flex justify-end">
+                                              <button
+                                                type="button"
+                                                onClick={() =>
+                                                  handleDeleteSubcategory(
+                                                    pageIdx,
+                                                    subIdx,
+                                                    sub.title
+                                                  )
+                                                }
+                                                className="p-1 rounded text-rose-500 hover:bg-rose-100 dark:hover:bg-rose-950/60 cursor-pointer"
+                                                title="Delete link"
+                                              >
+                                                <Trash2Icon size={13} />
+                                              </button>
+                                            </div>
+                                          </div>
+                                        );
+                                      })}
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+                            ) : (
+                              <div className="space-y-2">
+                                <span className="text-xs font-bold text-amber-600 dark:text-amber-400 block">
+                                  Subcategories / Dropdown Items ({page.subcategories?.length || 0})
+                                </span>
+                                {(page.subcategories || []).map((sub, subIdx) => (
+                                  <div
+                                    key={sub.id || subIdx}
+                                    className="p-2.5 rounded-lg bg-slate-50 dark:bg-[#0c102c] border border-slate-200 dark:border-slate-700/80 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center"
+                                  >
+                                    <div className="sm:col-span-4">
+                                      <input
+                                        type="text"
+                                        value={sub.title || ""}
+                                        onChange={(e) =>
+                                          handleSubcategoryField(
+                                            pageIdx,
+                                            subIdx,
+                                            "title",
+                                            e.target.value
+                                          )
+                                        }
+                                        placeholder="Subcategory Title"
+                                        className="w-full text-xs font-bold px-2 py-1.5 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+                                      />
+                                    </div>
+                                    <div className="sm:col-span-4">
+                                      <input
+                                        type="text"
+                                        value={sub.desc || ""}
+                                        onChange={(e) =>
+                                          handleSubcategoryField(
+                                            pageIdx,
+                                            subIdx,
+                                            "desc",
+                                            e.target.value
+                                          )
+                                        }
+                                        placeholder="Brief Description"
+                                        className="w-full text-[11px] px-2 py-1.5 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300"
+                                      />
+                                    </div>
+                                    <div className="sm:col-span-3">
+                                      <input
+                                        type="text"
+                                        value={sub.url || ""}
+                                        onChange={(e) =>
+                                          handleSubcategoryField(
+                                            pageIdx,
+                                            subIdx,
+                                            "url",
+                                            e.target.value
+                                          )
+                                        }
+                                        placeholder="URL Slug (/products/...)"
+                                        className="w-full text-[11px] font-mono px-2 py-1.5 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300"
+                                      />
+                                    </div>
+                                    <div className="sm:col-span-1 flex justify-end">
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          handleDeleteSubcategory(
+                                            pageIdx,
+                                            subIdx,
+                                            sub.title
+                                          )
+                                        }
+                                        className="p-1 rounded text-rose-500 hover:bg-rose-100 dark:hover:bg-rose-950/60 cursor-pointer"
+                                        title="Delete subcategory"
+                                      >
+                                        <Trash2Icon size={13} />
+                                      </button>
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
                           </div>
-                        </div>
-                      )}
+                        );
+                      })()}
                     </div>
                   )}
                           </>

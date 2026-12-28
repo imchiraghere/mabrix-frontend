@@ -20,6 +20,7 @@ const Footer = dynamic(() => import("@/layouts/footer"));
 const ScrollToTop = dynamic(() => import("@/layouts/scroll-to-top"), { ssr: false });
 const WhatsAppWidget = dynamic(() => import("@/components/global/whatsapp-widget"), { ssr: false });
 const CookieConsent = dynamic(() => import("@/components/global/cookie-consent"), { ssr: false });
+const WelcomePopup = dynamic(() => import("@/components/global/welcome-popup"), { ssr: false });
 const AdminShell = dynamic(() => import("@/admin/admin-shell"), { ssr: false });
 
 const PLUS_JAKARTA_STYLE = { fontFamily: '"Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif' };
@@ -94,6 +95,7 @@ export default function App({ Component, pageProps, settings }) {
         <ScrollToTop />
         <WhatsAppWidget />
         <CookieConsent />
+        <WelcomePopup />
       </div>
     </SettingsProvider>
   );

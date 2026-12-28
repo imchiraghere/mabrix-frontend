@@ -23,7 +23,8 @@ const SidebarNavItem = ({ item, isActive, isCollapsed, onClose, currentUser }) =
     pathKey === "dashboard" ||
     pathKey === "media" ||
     pathKey === "header" ||
-    pathKey === "footer";
+    pathKey === "footer" ||
+    pathKey === "popups";
   const perm = isProfile ? "edit" : checkModulePermission(currentUser, pathKey);
   const isRestricted = perm === "none";
   const isViewOnly = perm === "view";

@@ -63,6 +63,13 @@ export const MODULE_DEFINITIONS = [
     description: "Client feedback, verified star ratings, and consumer quotes.",
   },
   {
+    key: "popups",
+    label: "Website Pop-ups",
+    path: "/admin/popups",
+    category: "Website Pages CMS",
+    description: "Welcome & offer pop-ups, templates, page targeting, and scheduling.",
+  },
+  {
     key: "faqs",
     label: "FAQs",
     path: "/admin/faqs",
@@ -306,6 +313,7 @@ export const MODULE_API_PERMISSION = {
   portfolio: "manage_portfolios",
   moments: "manage_moments",
   testimonials: "manage_testimonials",
+  popups: "manage_popups",
   leads: "manage_leads",
   settings: "manage_settings",
   seo: "manage_seo",
