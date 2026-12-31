@@ -11,12 +11,27 @@ import {
   getBlankFaq,
 } from "./helper";
 import { getPage, updatePageSection } from "../../api/pages";
+import { moveSectionInOrder, resolveSectionOrder } from "@/utils/section-order";
+
+const DEFAULT_ABOUT_SECTION_ORDER = [
+  "about-banner",
+  "about-overview",
+  "about-stats",
+  "about-story",
+  "about-vision-mission",
+  "about-leadership",
+  "about-team-member",
+  "about-awards",
+  "about-advantages",
+  "about-faq",
+];
 
 const useProvider = () => {
   const [aboutData, setAboutData] = useState({});
   const [openAccordion, setOpenAccordion] = useState("about-banner");
   const [activeModal, setActiveModal] = useState(null);
   const [sectionStatus, setSectionStatus] = useState(INITIAL_SECTION_STATUS);
+  const [sectionOrder, setSectionOrder] = useState(DEFAULT_ABOUT_SECTION_ORDER);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -29,9 +44,13 @@ const useProvider = () => {
         if (res.data.sectionStatus) {
           setSectionStatus(res.data.sectionStatus);
         }
+        setSectionOrder(
+          resolveSectionOrder(res.data.sectionOrder, DEFAULT_ABOUT_SECTION_ORDER)
+        );
       } else {
         setAboutData({});
         setSectionStatus(INITIAL_SECTION_STATUS);
+        setSectionOrder(DEFAULT_ABOUT_SECTION_ORDER);
       }
     } catch (err) {
       setAboutData({});
@@ -49,6 +68,46 @@ const useProvider = () => {
   useEffect(() => {
     fetchAboutPage();
   }, [fetchAboutPage]);
+
+  const reorderSections = useCallback(
+    async (nextOrder) => {
+      setSectionOrder(nextOrder);
+      setAboutData((prev) => ({ ...prev, sectionOrder: nextOrder }));
+
+      try {
+        setIsSaving(true);
+        await updatePageSection({
+          page_key: "about",
+          section: "sectionOrder",
+          data: nextOrder,
+        });
+        showToast({
+          title: "Sequence Updated",
+          message: "About Us section order saved to database.",
+          type: "success",
+        });
+      } catch (err) {
+        showToast({
+          title: "Save Failed",
+          message: err?.response?.data?.error || "Could not update section order.",
+          type: "error",
+        });
+        fetchAboutPage();
+      } finally {
+        setIsSaving(false);
+      }
+    },
+    [fetchAboutPage]
+  );
+
+  const moveSection = useCallback(
+    async (key, direction) => {
+      const nextOrder = moveSectionInOrder(sectionOrder, key, direction);
+      if (nextOrder === sectionOrder) return;
+      reorderSections(nextOrder);
+    },
+    [sectionOrder, reorderSections]
+  );
 
   const toggleAccordion = (key) => {
     setOpenAccordion((prev) => (prev === key ? null : key));
@@ -182,6 +241,9 @@ const useProvider = () => {
     activeModal,
     setActiveModal,
     sectionStatus,
+    sectionOrder,
+    moveSection,
+    reorderSections,
     isSectionActive,
     toggleSectionStatus,
     updateSection,

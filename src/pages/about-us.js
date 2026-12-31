@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 import Seo from "@/layouts/seo";
 import { getSeoProps } from "@/utils/seo";
 import { getAboutPage } from "@/api/about";
+import { resolveSectionOrder } from "@/utils/section-order";
 
 const PageBanner = dynamic(() => import("@/components/global/page-banner"));
 const AboutOverview = dynamic(() => import("@/components/about/about-overview"));
@@ -15,10 +16,41 @@ const AboutAwards = dynamic(() => import("@/components/about/about-awards"));
 const AboutDifferentiators = dynamic(() => import("@/components/about/about-differentiators"));
 const FaqSection = dynamic(() => import("@/components/global/faq-section"));
 
+const DEFAULT_ABOUT_SECTION_ORDER = [
+  "about-banner",
+  "about-overview",
+  "about-stats",
+  "about-story",
+  "about-vision-mission",
+  "about-leadership",
+  "about-team-member",
+  "about-awards",
+  "about-advantages",
+  "about-faq",
+];
+
 export default function AboutUsPage({ data }) {
   const isSectionActive = (key) => {
     if (!data?.sectionStatus) return true;
     return data.sectionStatus[key] !== false;
+  };
+
+  const sectionOrder = resolveSectionOrder(
+    data?.sectionOrder,
+    DEFAULT_ABOUT_SECTION_ORDER
+  );
+
+  const sectionMap = {
+    "about-banner": <PageBanner data={data?.banner} />,
+    "about-overview": <AboutOverview data={data?.overview} />,
+    "about-stats": <AboutStats stats={data?.stats || []} />,
+    "about-story": <AboutLogoStory data={data?.story} />,
+    "about-vision-mission": <AboutMissionVision data={data?.vision_mission} />,
+    "about-leadership": <AboutLeadership data={data?.leadership} />,
+    "about-team-member": <TeamMember data={data?.team_member} />,
+    "about-awards": <AboutAwards data={data?.awards} />,
+    "about-advantages": <AboutDifferentiators data={data?.advantages} />,
+    "about-faq": <FaqSection data={data?.faq} />,
   };
 
   return (
@@ -26,18 +58,11 @@ export default function AboutUsPage({ data }) {
       <Seo {...getSeoProps(data)} />
 
       <div className="overflow-x-clip w-full">
-        {isSectionActive("about-banner") && <PageBanner data={data?.banner} />}
-        {isSectionActive("about-overview") && <AboutOverview data={data?.overview} />}
-        {isSectionActive("about-stats") && <AboutStats stats={data?.stats || []} />}
-        {isSectionActive("about-story") && <AboutLogoStory data={data?.story} />}
-        {isSectionActive("about-vision-mission") && <AboutMissionVision data={data?.vision_mission} />}
-        {isSectionActive("about-leadership") && <AboutLeadership data={data?.leadership} />}
-        {isSectionActive("about-team-member") && (
-          <TeamMember data={data?.team_member} />
+        {sectionOrder.map((key) =>
+          isSectionActive(key) && sectionMap[key] ? (
+            <div key={key}>{sectionMap[key]}</div>
+          ) : null
         )}
-        {isSectionActive("about-awards") && <AboutAwards data={data?.awards} />}
-        {isSectionActive("about-advantages") && <AboutDifferentiators data={data?.advantages} />}
-        {isSectionActive("about-faq") && <FaqSection data={data?.faq} />}
       </div>
     </>
   );

@@ -635,6 +635,163 @@ input[type="range"] {
   animation: mRibbonFlow 1.7s linear infinite;
 }
 
+/* Hero 3D Globe Orbital Rings & Delivery Service Cycling */
+@keyframes orbitSlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitReverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.orbit-ring-1 {
+  animation: orbitSlow 28s linear infinite;
+  transform-origin: center;
+}
+
+.orbit-ring-2 {
+  animation: orbitReverse 22s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes globeFloatSoft {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-globe-float-a {
+  animation: globeFloatSoft 5.5s ease-in-out infinite;
+}
+
+.animate-globe-float-b {
+  animation: globeFloatSoft 6.5s ease-in-out 1.2s infinite;
+}
+
+@keyframes deliveryCycleProgress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.delivery-cycle-bar {
+  animation: deliveryCycleProgress var(--cycle-duration, 2800ms) linear forwards;
+}
+
+.delivery-service-slot {
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 180° Semi-Circle Tools & Services Orbit Rings */
+@keyframes toolsOrbitCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes toolsOrbitCCW {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.tools-orbit-cw {
+  animation: toolsOrbitCW var(--orbit-duration, 36s) linear infinite;
+}
+
+.tools-orbit-ccw {
+  animation: toolsOrbitCCW var(--orbit-duration, 36s) linear infinite;
+}
+
+/* Home Scroll Reveal System (varied section + nested staggered animations) */
+.sr-section {
+  will-change: transform, opacity;
+  transition-property: transform, opacity, filter;
+  transition-duration: 0.78s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sr-section[data-sr-state="hidden"] {
+  opacity: 0;
+}
+
+.sr-section[data-sr-variant="fade-up"][data-sr-state="hidden"] {
+  transform: translate3d(0, 42px, 0);
+}
+
+.sr-section[data-sr-variant="fade-down"][data-sr-state="hidden"] {
+  transform: translate3d(0, -30px, 0);
+}
+
+.sr-section[data-sr-variant="slide-left"][data-sr-state="hidden"] {
+  transform: translate3d(-52px, 0, 0);
+}
+
+.sr-section[data-sr-variant="slide-right"][data-sr-state="hidden"] {
+  transform: translate3d(52px, 0, 0);
+}
+
+.sr-section[data-sr-variant="zoom-in"][data-sr-state="hidden"] {
+  transform: translate3d(0, 22px, 0) scale(0.94);
+}
+
+.sr-section[data-sr-variant="blur-rise"][data-sr-state="hidden"] {
+  transform: translate3d(0, 32px, 0);
+  filter: blur(6px);
+}
+
+.sr-section[data-sr-variant="tilt-up"][data-sr-state="hidden"] {
+  transform: perspective(1000px) rotateX(6deg) translate3d(0, 38px, 0);
+  transform-origin: center top;
+}
+
+.sr-section[data-sr-state="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1) rotateX(0deg);
+  filter: blur(0px);
+}
+
+/* Nested staggered children inside each revealed section */
+.sr-stagger-item {
+  transition-property: transform, opacity;
+  transition-duration: 0.65s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--sr-delay, 0ms);
+}
+
+.sr-section[data-sr-state="hidden"] .sr-stagger-item {
+  opacity: 0;
+  transform: var(--sr-child-from, translate3d(0, 26px, 0));
+}
+
+.sr-section[data-sr-state="visible"] .sr-stagger-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-zoom-spring {
     animation: none;
@@ -654,6 +811,24 @@ input[type="range"] {
 
   .animate-marquee {
     animation: none;
+  }
+
+  .orbit-ring-1,
+  .orbit-ring-2,
+  .animate-globe-float-a,
+  .animate-globe-float-b,
+  .delivery-cycle-bar,
+  .tools-orbit-cw,
+  .tools-orbit-ccw {
+    animation: none;
+  }
+
+  .sr-section,
+  .sr-stagger-item {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
   }
 }
 

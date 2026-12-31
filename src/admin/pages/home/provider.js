@@ -5,10 +5,12 @@ import { TOAST_TYPE } from "../../utils/constant";
 import {
   INITIAL_HOME_DATA,
   INITIAL_SECTION_STATUS,
+  DEFAULT_HOME_SECTION_ORDER,
   HERO_BANNER,
   getBlankHeroBannerSlide,
   getInitialHeroBanner,
   getInitialServicesMarquee,
+  getInitialToolsOrbit,
   getInitialAboutSection,
   getInitialEnergyAsAService,
   getInitialEnvironmentImpact,
@@ -25,12 +27,14 @@ import {
   getInitialFaqSection,
 } from "./helper";
 import { getPage, updatePage, updatePageSection } from "../../api/pages";
+import { moveSectionInOrder, resolveSectionOrder } from "@/utils/section-order";
 
 const useProvider = () => {
   const [homeData, setHomeData] = useState(INITIAL_HOME_DATA);
   const [openAccordion, setOpenAccordion] = useState(HERO_BANNER);
   const [activeModal, setActiveModal] = useState(null);
   const [sectionStatus, setSectionStatus] = useState(INITIAL_SECTION_STATUS);
+  const [sectionOrder, setSectionOrder] = useState(DEFAULT_HOME_SECTION_ORDER);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -45,6 +49,10 @@ const useProvider = () => {
   const servicesMarquee = useMemo(
     () => getInitialServicesMarquee(homeData?.servicesMarquee),
     [homeData?.servicesMarquee],
+  );
+  const toolsOrbit = useMemo(
+    () => getInitialToolsOrbit(homeData?.toolsOrbit),
+    [homeData?.toolsOrbit],
   );
   const aboutSection = useMemo(
     () => getInitialAboutSection(homeData?.aboutSection),
@@ -117,9 +125,13 @@ const useProvider = () => {
         if (res.data.sectionStatus) {
           setSectionStatus(res.data.sectionStatus);
         }
+        setSectionOrder(
+          resolveSectionOrder(res.data.sectionOrder, DEFAULT_HOME_SECTION_ORDER)
+        );
       } else {
         setHomeData(INITIAL_HOME_DATA);
         setSectionStatus(INITIAL_SECTION_STATUS);
+        setSectionOrder(DEFAULT_HOME_SECTION_ORDER);
       }
     } catch (err) {
       setHomeData(INITIAL_HOME_DATA);
@@ -137,6 +149,46 @@ const useProvider = () => {
   useEffect(() => {
     fetchHomePage();
   }, [fetchHomePage]);
+
+  const reorderSections = useCallback(
+    async (nextOrder) => {
+      setSectionOrder(nextOrder);
+      setHomeData((prev) => ({ ...prev, sectionOrder: nextOrder }));
+
+      try {
+        setIsSaving(true);
+        await updatePageSection({
+          page_key: "home",
+          section: "sectionOrder",
+          data: nextOrder,
+        });
+        showToast({
+          title: "Sequence Updated",
+          message: "Homepage section order saved to database.",
+          type: TOAST_TYPE.SUCCESS,
+        });
+      } catch (err) {
+        showToast({
+          title: "Save Failed",
+          message: err?.response?.data?.error || "Could not update section order.",
+          type: TOAST_TYPE.ERROR,
+        });
+        fetchHomePage();
+      } finally {
+        setIsSaving(false);
+      }
+    },
+    [fetchHomePage],
+  );
+
+  const moveSection = useCallback(
+    async (key, direction) => {
+      const nextOrder = moveSectionInOrder(sectionOrder, key, direction);
+      if (nextOrder === sectionOrder) return;
+      reorderSections(nextOrder);
+    },
+    [sectionOrder, reorderSections],
+  );
 
   const toggleAccordion = (key) => {
     setOpenAccordion((prev) => (prev === key ? null : key));
@@ -307,6 +359,7 @@ const useProvider = () => {
     homeData,
     heroBanner,
     servicesMarquee,
+    toolsOrbit,
     aboutSection,
     energyAsAService,
     environmentImpact,
@@ -330,6 +383,9 @@ const useProvider = () => {
     updateSection,
     handleResetSection,
     sectionStatus,
+    sectionOrder,
+    moveSection,
+    reorderSections,
     isSectionActive,
     toggleSectionStatus,
     isLoading,

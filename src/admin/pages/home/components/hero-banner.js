@@ -4,11 +4,19 @@ import Modal from "../../../components/modal";
 import Button from "../../../components/button";
 import Label from "../../../components/label";
 import Input, { FormikInput } from "../../../components/input";
+import Select from "../../../components/select";
 import { RenderIcon, FormikIconSelector } from "../../../components/icon-selector";
 import RenderImage from "../../../components/render-image";
 import MediaCardUploader from "../../../components/media-card-uploader";
+import HeroGlobeVisual, {
+  SERVICE_ICONS,
+} from "@/components/home/hero-globe-visual";
 import { usePageProvider } from "../provider";
-import { getInitialHeroBanner, HERO_BANNER } from "../helper";
+import {
+  getBlankDeliveryService,
+  getInitialHeroBanner,
+  HERO_BANNER,
+} from "../helper";
 import {
   SparklesIcon,
   CircleCheckIcon,
@@ -18,7 +26,45 @@ import {
   PlusIcon,
   Trash2Icon,
   XIcon,
+  GlobeIcon,
 } from "@animateicons/react/lucide";
+
+const VISUAL_MODE_OPTIONS = [
+  {
+    value: "media",
+    label: "Background Image / Video",
+    description: "Use existing slide background photos or videos",
+  },
+  {
+    value: "globe",
+    label: "3D Circle Globe Animation",
+    description: "Show rotating particle globe, delivery services & growth card",
+  },
+];
+
+const GLOBE_PALETTE_OPTIONS = [
+  {
+    value: "gold",
+    label: "MABRIX Gold (#ffbe18)",
+    description: "Matches the navy & gold hero theme",
+  },
+  {
+    value: "violet",
+    label: "Electric Violet (#875BFF)",
+    description: "Original purple/cobalt studio accent",
+  },
+];
+
+const DELIVERY_ICON_OPTIONS = [
+  { value: "search", label: "Search (SEO)", icon: SERVICE_ICONS.search },
+  { value: "target", label: "Target (Ads / Performance)", icon: SERVICE_ICONS.target },
+  { value: "layout", label: "Layout (Web & Design)", icon: SERVICE_ICONS.layout },
+  { value: "share", label: "Share (Social Media)", icon: SERVICE_ICONS.share },
+  { value: "code", label: "Code (Software & Apps)", icon: SERVICE_ICONS.code },
+  { value: "trending", label: "Trending (Growth)", icon: SERVICE_ICONS.trending },
+  { value: "zap", label: "Zap (Automation / Speed)", icon: SERVICE_ICONS.zap },
+  { value: "globe", label: "Globe (Global Delivery)", icon: SERVICE_ICONS.globe },
+];
 
 const HeroBanner = () => {
   const {
@@ -51,13 +97,18 @@ const HeroBanner = () => {
   const slides = heroData?.slides || [];
   const currentSlide = slides[activePreviewSlide] || {};
   const statsList = heroData?.stats || [];
+  const isGlobePreview = heroData?.visualMode === "globe";
 
   return (
     <>
       <Accordion
         index={2}
-        title="Hero Banner Slides & Video Background"
-        subtitle="Top fold banner slides with background video, headline highlights, and action buttons."
+        title="Hero Banner Slides, Background & 3D Globe"
+        subtitle={
+          isGlobePreview
+            ? "Active Mode: 3D Globe Animation with dynamic Delivery Services & Growth Benchmark cards."
+            : "Active Mode: Background Image / Video slides with headline highlights and action buttons."
+        }
         icon={SparklesIcon}
         isOpen={openAccordion === HERO_BANNER}
         onToggle={() => toggleAccordion(HERO_BANNER)}
@@ -67,27 +118,34 @@ const HeroBanner = () => {
       >
         {slides.length > 0 ? (
           <div className="relative rounded-2xl overflow-hidden border border-slate-800 shadow-xl bg-[#0c1033] text-white">
-            <div className="absolute inset-0 overflow-hidden">
-              <RenderImage
-                fileKey={currentSlide.bg_img}
-                alt="Hero Background Preview"
-                className="w-full h-full object-cover object-[center_top]"
-                autoPlay
-                muted
-                loop
-                playsInline
-                fallback={
-                  <div className="w-full h-full bg-gradient-to-br from-[#0c1033] via-[#101438] to-[#1c2269]" />
-                }
-              />
-            </div>
+            {isGlobePreview ? (
+              <div className="absolute inset-0 bg-gradient-to-br from-[#0c1033] via-[#101640] to-[#1a2260]" />
+            ) : (
+              <>
+                <div className="absolute inset-0 overflow-hidden">
+                  <RenderImage
+                    fileKey={currentSlide.bg_img}
+                    alt="Hero Background Preview"
+                    className="w-full h-full object-cover object-[center_top]"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    fallback={
+                      <div className="w-full h-full bg-gradient-to-br from-[#0c1033] via-[#101438] to-[#1c2269]" />
+                    }
+                  />
+                </div>
+                <div className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-b from-[#0c1033]/90 via-[#0c1033]/65 to-[#0c1033]/95 sm:bg-gradient-to-r sm:from-[#0c1033]/95 sm:via-[#0c1033]/60 sm:via-[50%] sm:to-transparent" />
+              </>
+            )}
 
-            <div className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-b from-[#0c1033]/90 via-[#0c1033]/65 to-[#0c1033]/95 sm:bg-gradient-to-r sm:from-[#0c1033]/95 sm:via-[#0c1033]/60 sm:via-[50%] sm:to-transparent" />
             <div className="absolute inset-x-0 bottom-0 h-28 z-[1] pointer-events-none bg-gradient-to-t from-[#0c1033] via-[#0c1033]/40 to-transparent" />
             <div className="absolute -top-20 -right-16 w-64 h-64 rounded-full bg-[#ffbe18]/15 blur-3xl pointer-events-none z-[1]" />
 
             <div className="relative z-10 p-4 sm:p-6 flex flex-col justify-between min-h-[340px] gap-5">
-              <div className="max-w-2xl flex flex-col items-start gap-2.5">
+              <div className={isGlobePreview ? "grid grid-cols-1 lg:grid-cols-12 gap-5 items-center" : ""}>
+                <div className={`${isGlobePreview ? "lg:col-span-7" : "max-w-2xl"} flex flex-col items-start gap-2.5`}>
                 {currentSlide.badge && (
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#ffbe18]/10 border border-[#ffbe18]/40 text-[#ffbe18] text-[11px] font-semibold backdrop-blur-md">
                     <span className="relative flex h-2 w-2">
@@ -140,6 +198,13 @@ const HeroBanner = () => {
                         </li>
                       ))}
                   </ul>
+                )}
+                </div>
+
+                {isGlobePreview && (
+                  <div className="lg:col-span-5 flex items-center justify-center">
+                    <HeroGlobeVisual config={heroData?.globeConfig} compact />
+                  </div>
                 )}
               </div>
 
@@ -251,7 +316,7 @@ const HeroBanner = () => {
 
             return (
               <Form className="flex-1 flex flex-col justify-between space-y-4">
-                <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2.5">
+                <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2.5">
                   <Button
                     type="button"
                     size="sm"
@@ -260,6 +325,16 @@ const HeroBanner = () => {
                     onClick={() => setActiveModalTab("slides")}
                   >
                     Carousel Slides ({currentSlides.length})
+                  </Button>
+
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant={activeModalTab === "globe" ? "primary" : "ghost"}
+                    leftIcon={<GlobeIcon size={14} />}
+                    onClick={() => setActiveModalTab("globe")}
+                  >
+                    Globe & Services
                   </Button>
 
                   <Button
@@ -488,6 +563,271 @@ const HeroBanner = () => {
                         </Button>
                       </div>
                     )}
+                  </div>
+                )}
+
+                {activeModalTab === "globe" && (
+                  <div className="space-y-4 flex-1">
+                    {/* Visual Mode & Globe Appearance */}
+                    <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-3.5">
+                      <div>
+                        <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
+                          Hero Right-Side Visual Mode
+                        </h4>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                          Switch between existing background images/videos and the interactive 3D circle globe animation.
+                        </p>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <Select
+                          label="Display Mode"
+                          value={values.visualMode || "media"}
+                          onChange={(val) => setFieldValue("visualMode", val)}
+                          options={VISUAL_MODE_OPTIONS}
+                          size="sm"
+                        />
+
+                        <Select
+                          label="Globe Color Palette"
+                          value={values.globeConfig?.palette || "gold"}
+                          onChange={(val) => setFieldValue("globeConfig.palette", val)}
+                          options={GLOBE_PALETTE_OPTIONS}
+                          size="sm"
+                        />
+                      </div>
+
+                      <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer select-none pt-1">
+                        <input
+                          type="checkbox"
+                          checked={values.globeConfig?.autoRotate !== false}
+                          onChange={(e) =>
+                            setFieldValue("globeConfig.autoRotate", e.target.checked)
+                          }
+                          className="rounded border-slate-300 text-amber-500 focus:ring-amber-500 cursor-pointer"
+                        />
+                        <span>Enable automatic rotation for the globe & orbital rings</span>
+                      </label>
+                    </div>
+
+                    {/* Dynamic Growth Benchmark Card */}
+                    <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
+                            Growth Benchmark Card (Bottom-Right)
+                          </h4>
+                          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                            Dynamically control the floating growth metric card shown beside the globe.
+                          </p>
+                        </div>
+
+                        <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer select-none">
+                          <input
+                            type="checkbox"
+                            checked={values.globeConfig?.showGrowthCard !== false}
+                            onChange={(e) =>
+                              setFieldValue("globeConfig.showGrowthCard", e.target.checked)
+                            }
+                            className="rounded border-slate-300 text-amber-500 focus:ring-amber-500 cursor-pointer"
+                          />
+                          <span>Show Card</span>
+                        </label>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <Input
+                          label="Card Label"
+                          value={values.globeConfig?.growthLabel || ""}
+                          onChange={(e) =>
+                            setFieldValue("globeConfig.growthLabel", e.target.value)
+                          }
+                          placeholder="e.g. Growth Benchmark"
+                          className="!py-1.5 !text-xs font-medium"
+                        />
+                        <Input
+                          label="Metric Value"
+                          value={values.globeConfig?.growthValue || ""}
+                          onChange={(e) =>
+                            setFieldValue("globeConfig.growthValue", e.target.value)
+                          }
+                          placeholder="e.g. Avg. 4.2x ROAS"
+                          className="!py-1.5 !text-xs font-medium"
+                        />
+                        <Input
+                          label="Optional Subtext"
+                          value={values.globeConfig?.growthSubtext || ""}
+                          onChange={(e) =>
+                            setFieldValue("globeConfig.growthSubtext", e.target.value)
+                          }
+                          placeholder="e.g. Verified Q1–Q4 campaigns"
+                          className="!py-1.5 !text-xs font-medium"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Dynamic Delivery Services Card */}
+                    <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-3.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
+                            Delivery Services Card (Top-Left Cycling Card)
+                          </h4>
+                          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                            Add your services and toggle which ones rotate smoothly beside the globe.
+                          </p>
+                        </div>
+
+                        <div className="flex items-center gap-3">
+                          <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer select-none">
+                            <input
+                              type="checkbox"
+                              checked={values.globeConfig?.showDeliveryCard !== false}
+                              onChange={(e) =>
+                                setFieldValue("globeConfig.showDeliveryCard", e.target.checked)
+                              }
+                              className="rounded border-slate-300 text-amber-500 focus:ring-amber-500 cursor-pointer"
+                            />
+                            <span>Show Card</span>
+                          </label>
+
+                          <Button
+                            type="button"
+                            size="xs"
+                            variant="outline"
+                            leftIcon={<PlusIcon size={12} />}
+                            onClick={() => {
+                              const current = values.globeConfig?.deliveryServices || [];
+                              setFieldValue("globeConfig.deliveryServices", [
+                                ...current,
+                                getBlankDeliveryService(),
+                              ]);
+                            }}
+                          >
+                            Add Service
+                          </Button>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <Input
+                          label="Top Label"
+                          value={values.globeConfig?.deliveryLabel || ""}
+                          onChange={(e) =>
+                            setFieldValue("globeConfig.deliveryLabel", e.target.value)
+                          }
+                          placeholder="e.g. Delivery Service"
+                          className="!py-1.5 !text-xs font-medium"
+                        />
+                        <Input
+                          label="Rotation Speed (ms)"
+                          type="number"
+                          min={1500}
+                          max={10000}
+                          step={200}
+                          value={values.globeConfig?.cycleIntervalMs ?? 2800}
+                          onChange={(e) =>
+                            setFieldValue(
+                              "globeConfig.cycleIntervalMs",
+                              Number(e.target.value) || 2800
+                            )
+                          }
+                          placeholder="2800"
+                          className="!py-1.5 !text-xs font-medium"
+                        />
+                      </div>
+
+                      <div className="space-y-2.5 pt-1">
+                        {(values.globeConfig?.deliveryServices || []).map((srv, srvIdx) => (
+                          <div
+                            key={srv.id || srvIdx}
+                            className={`p-3 rounded-xl border transition-colors space-y-2.5 ${
+                              srv.isActive !== false
+                                ? "bg-white dark:bg-slate-950/60 border-slate-200 dark:border-slate-800"
+                                : "bg-slate-100/70 dark:bg-slate-900/30 border-dashed border-slate-300 dark:border-slate-800 opacity-75"
+                            }`}
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="flex items-center gap-2.5">
+                                <span className="text-xs font-bold text-amber-500">
+                                  Service #{srvIdx + 1}
+                                </span>
+                                <label className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-400 cursor-pointer select-none">
+                                  <input
+                                    type="checkbox"
+                                    checked={srv.isActive !== false}
+                                    onChange={(e) =>
+                                      setFieldValue(
+                                        `globeConfig.deliveryServices.${srvIdx}.isActive`,
+                                        e.target.checked
+                                      )
+                                    }
+                                    className="rounded border-slate-300 text-amber-500 focus:ring-amber-500 cursor-pointer"
+                                  />
+                                  <span>{srv.isActive !== false ? "Visible" : "Hidden"}</span>
+                                </label>
+                              </div>
+
+                              {(values.globeConfig?.deliveryServices || []).length > 1 && (
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="icon"
+                                  onClick={() => {
+                                    const next = (
+                                      values.globeConfig?.deliveryServices || []
+                                    ).filter((_, i) => i !== srvIdx);
+                                    setFieldValue("globeConfig.deliveryServices", next);
+                                  }}
+                                  className="text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 w-6 h-6 p-0"
+                                >
+                                  <Trash2Icon size={13} />
+                                </Button>
+                              )}
+                            </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                              <Input
+                                label="Service Title"
+                                value={srv.title || ""}
+                                onChange={(e) =>
+                                  setFieldValue(
+                                    `globeConfig.deliveryServices.${srvIdx}.title`,
+                                    e.target.value
+                                  )
+                                }
+                                placeholder="e.g. SEO & Technical Growth"
+                                className="!py-1.5 !text-xs font-medium"
+                              />
+                              <Input
+                                label="Short Subtitle"
+                                value={srv.subtitle || ""}
+                                onChange={(e) =>
+                                  setFieldValue(
+                                    `globeConfig.deliveryServices.${srvIdx}.subtitle`,
+                                    e.target.value
+                                  )
+                                }
+                                placeholder="e.g. Organic Rankings & Traffic"
+                                className="!py-1.5 !text-xs font-medium"
+                              />
+                              <Select
+                                label="Icon"
+                                value={srv.icon || "search"}
+                                onChange={(val) =>
+                                  setFieldValue(
+                                    `globeConfig.deliveryServices.${srvIdx}.icon`,
+                                    val
+                                  )
+                                }
+                                options={DELIVERY_ICON_OPTIONS}
+                                size="sm"
+                              />
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 )}
 

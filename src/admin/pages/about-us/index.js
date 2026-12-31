@@ -17,18 +17,35 @@ import AboutAdvantages from "./components/about-advantages";
 import AboutFaq from "./components/about-faq";
 import AccordionListSkeleton from "../../components/skeleton";
 import PageSeoAccordion from "../../components/page-seo";
+import SortableSectionList from "../../components/sortable-section-list";
 
 const PageAboutUs = () => {
   const {
     aboutData,
     openAccordion,
     toggleAccordion,
+    sectionOrder,
+    moveSection,
+    reorderSections,
     isSectionActive,
     toggleSectionStatus,
     updateSection,
     isLoading,
     isSaving,
   } = usePageProvider();
+
+  const sectionsMap = {
+    "about-banner": <AboutBanner />,
+    "about-overview": <AboutOverview />,
+    "about-stats": <AboutStats />,
+    "about-story": <AboutStory />,
+    "about-vision-mission": <AboutVisionMission />,
+    "about-leadership": <AboutLeadership />,
+    "about-team-member": <AboutTeamMember />,
+    "about-awards": <AboutAwards />,
+    "about-advantages": <AboutAdvantages />,
+    "about-faq": <AboutFaq />,
+  };
 
   return (
     <div className="flex flex-col gap-4 animate-fade-in-up">
@@ -71,16 +88,14 @@ const PageAboutUs = () => {
             defaultTitle="About Us | MABRIX Digital Connect"
             defaultDescription="Learn about MABRIX Digital Connect, our mission, vision, leadership, and ISO-certified EPC delivery excellence in clean solar solutions across India."
           />
-          <AboutBanner />
-          <AboutOverview />
-          <AboutStats />
-          <AboutStory />
-          <AboutVisionMission />
-          <AboutLeadership />
-          <AboutTeamMember />
-          <AboutAwards />
-          <AboutAdvantages />
-          <AboutFaq />
+          <SortableSectionList
+            order={sectionOrder}
+            sections={sectionsMap}
+            onMove={moveSection}
+            onReorder={reorderSections}
+            startIndex={2}
+            disabled={isSaving}
+          />
         </div>
       )}
     </div>

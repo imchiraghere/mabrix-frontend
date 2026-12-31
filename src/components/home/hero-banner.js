@@ -4,6 +4,8 @@ import { ArrowRightIcon, CircleCheckIcon, SparklesIcon, SunIcon, Building2Icon, 
 import { CONTAINER_CLASS, HERO_SLIDE_DURATION_MS } from "@/utils/const";
 import useTypewriter from "@/utils/hooks/use-typewriter";
 import RenderImage, { isVideoUrl } from "@/components/global/render-image";
+import HeroGlobeVisual from "@/components/home/hero-globe-visual";
+import HeroInteractiveGrid from "@/components/home/hero-interactive-grid";
 
 const STAT_ICONS = {
   sun: SunIcon,
@@ -70,6 +72,7 @@ const HeroBanner = ({ data }) => {
   const badgeIconRef = useRef(null);
   const prevIconRef = useRef(null);
   const nextIconRef = useRef(null);
+  const sectionRef = useRef(null);
 
   const slides = Array.isArray(data?.slides) ? data.slides : [];
   const stats = Array.isArray(data?.stats) ? data.stats : [];
@@ -118,21 +121,69 @@ const HeroBanner = ({ data }) => {
     { label: "Next slide", onClick: nextSlide, iconRef: nextIconRef, Icon: ChevronRightIcon },
   ];
 
+  const isGlobeMode = data?.visualMode === "globe";
+  const prefixText = String(activeSlide.headlinePrefix || "");
+  const highlightText = String(activeSlide.headlineHighlight || "");
+  const needsHeadlineSpace =
+    Boolean(prefixText) &&
+    Boolean(highlightText) &&
+    !/\s$/.test(prefixText) &&
+    !/^\s/.test(highlightText);
+  const formattedPrefix = needsHeadlineSpace ? `${prefixText} ` : prefixText;
+
   return (
     <section
+      ref={sectionRef}
       style={{ "--hero-slide-duration": `${HERO_SLIDE_DURATION_MS}ms` }}
       className="relative z-10 isolate bg-[#0c1033] text-white min-h-[580px] sm:min-h-[640px] lg:min-h-[calc(100vh-116px)] flex flex-col justify-between overflow-hidden [contain:layout_paint]"
       aria-roledescription="carousel"
-      aria-label="Featured solar solutions"
+      aria-label="Featured digital solutions"
     >
-      <HeroSlideMedia slides={slides} currentSlide={currentSlide} />
-
-      <div className="absolute inset-0 z-[15] pointer-events-none bg-gradient-to-b from-[#0c1033]/90 via-[#0c1033]/65 to-[#0c1033]/95 lg:bg-gradient-to-r lg:from-[#0c1033]/95 lg:via-[#0c1033]/60 lg:via-[50%] lg:to-transparent" />
+      {isGlobeMode ? (
+        <>
+          <div className="absolute inset-0 z-0 pointer-events-none bg-gradient-to-br from-[#0c1033] via-[#101640] to-[#1a2260]" />
+          <HeroInteractiveGrid
+            sectionRef={sectionRef}
+            palette={data?.globeConfig?.palette || "gold"}
+            cellSize={48}
+          />
+          <div
+            className="absolute inset-0 z-[15] pointer-events-none"
+            style={{
+              background:
+                data?.globeConfig?.palette === "violet"
+                  ? "radial-gradient(circle at 76% 46%, rgba(135,91,255,0.16) 0%, rgba(12,16,51,0) 58%)"
+                  : "radial-gradient(circle at 76% 46%, rgba(255,190,24,0.12) 0%, rgba(12,16,51,0) 58%)",
+            }}
+          />
+        </>
+      ) : (
+        <>
+          <HeroSlideMedia slides={slides} currentSlide={currentSlide} />
+          <div className="absolute inset-0 z-[15] pointer-events-none bg-gradient-to-b from-[#0c1033]/90 via-[#0c1033]/65 to-[#0c1033]/95 lg:bg-gradient-to-r lg:from-[#0c1033]/95 lg:via-[#0c1033]/60 lg:via-[50%] lg:to-transparent" />
+        </>
+      )}
       <div className="absolute inset-x-0 bottom-0 h-28 sm:h-36 z-[15] pointer-events-none bg-gradient-to-t from-[#0c1033] via-[#0c1033]/40 to-transparent" />
-      <div className="hidden sm:block absolute -top-24 -right-16 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#ffbe18]/15 blur-3xl pointer-events-none z-[15]" />
+      <div
+        className={`hidden sm:block absolute -top-24 -right-16 w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-3xl pointer-events-none z-[15] ${
+          isGlobeMode && data?.globeConfig?.palette === "violet"
+            ? "bg-[#875BFF]/20"
+            : "bg-[#ffbe18]/15"
+        }`}
+      />
 
       <div className={`relative z-20 w-full ${CONTAINER_CLASS} flex-1 flex items-center pt-6 pb-4 sm:pt-8 sm:pb-6 lg:pt-8 lg:pb-6`}>
-        <div aria-live="polite" className="max-w-4xl flex flex-col items-start gap-2.5 sm:gap-4">
+        <div
+          className={
+            isGlobeMode
+              ? "w-full grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center"
+              : "w-full"
+          }
+        >
+        <div
+          aria-live="polite"
+          className={`${isGlobeMode ? "lg:col-span-7 max-w-3xl" : "max-w-4xl"} flex flex-col items-start gap-2.5 sm:gap-4`}
+        >
           {activeSlide.badge && (
             <div
               {...bindHoverAnimation(badgeIconRef)}
@@ -147,18 +198,18 @@ const HeroBanner = ({ data }) => {
             </div>
           )}
 
-          {(activeSlide.headlinePrefix || activeSlide.headlineHighlight) && (
+          {(prefixText || highlightText) && (
             <h1 className="relative text-[1.75rem] sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.2] sm:leading-[1.15]">
               <span className="invisible select-none pointer-events-none block" aria-hidden="true">
-                <span>{activeSlide.headlinePrefix}</span>
-                <span className="text-[#ffbe18]">{activeSlide.headlineHighlight}</span>
+                <span>{formattedPrefix}</span>
+                <span className="text-[#ffbe18]">{highlightText}</span>
               </span>
               <span className="sr-only">
-                {activeSlide.headlinePrefix}
-                {activeSlide.headlineHighlight}
+                {formattedPrefix}
+                {highlightText}
               </span>
               <span className="absolute inset-0" aria-hidden="true">
-                <span>{activeSlide.headlinePrefix}</span>
+                <span>{formattedPrefix}</span>
                 <span className="text-[#ffbe18]">{displayedHighlight}</span>
                 {showCursor && (
                   <span
@@ -212,6 +263,13 @@ const HeroBanner = ({ data }) => {
               ))}
             </ul>
           )}
+        </div>
+
+        {isGlobeMode && (
+          <div className="lg:col-span-5 flex items-center justify-center w-full">
+            <HeroGlobeVisual config={data?.globeConfig} />
+          </div>
+        )}
         </div>
       </div>
 

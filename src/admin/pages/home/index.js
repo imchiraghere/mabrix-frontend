@@ -7,6 +7,7 @@ import { PageProvider, usePageProvider } from "./provider";
 import { WEBSITE_URL } from "../../utils/constant";
 import HeroBanner from "./components/hero-banner";
 import ServicesMarquee from "./components/services-marquee";
+import ToolsOrbitAdminSection from "./components/tools-orbit-section";
 import AboutSection from "./components/about-section";
 import EnergyAsAServiceSection from "./components/energy-as-a-service";
 import EnvironmentImpactSection from "./components/environment-impact";
@@ -22,18 +23,59 @@ import TestimonialsSlider from "./components/testimonials-slider";
 import LatestBlogsSection from "./components/latest-blogs-section";
 import AccordionListSkeleton from "../../components/skeleton";
 import PageSeoAccordion from "../../components/page-seo";
+import SortableSectionList from "../../components/sortable-section-list";
+import {
+  HERO_BANNER,
+  SERVICES_MARQUEE,
+  TOOLS_ORBIT,
+  ABOUT_SECTION,
+  ENERGY_AS_A_SERVICE,
+  ENVIRONMENT_IMPACT,
+  PRODUCT_OPTION,
+  PRODUCTS_SECTION,
+  WHY_CHOOSE_US,
+  TRUST_BADGES,
+  GOV_SCHEMES,
+  SOLAR_CALCULATOR,
+  SOLAR_JOURNEY,
+  PORTFOLIO_SLIDER,
+  TESTIMONIALS_SLIDER,
+  LATEST_BLOGS,
+} from "./helper";
 
 const PageHome = () => {
   const {
     homeData,
     openAccordion,
     toggleAccordion,
+    sectionOrder,
+    moveSection,
+    reorderSections,
     isSectionActive,
     toggleSectionStatus,
     updateSection,
     isLoading,
     isSaving,
   } = usePageProvider();
+
+  const sectionsMap = {
+    [HERO_BANNER]: <HeroBanner />,
+    [SERVICES_MARQUEE]: <ServicesMarquee />,
+    [TOOLS_ORBIT]: <ToolsOrbitAdminSection />,
+    [ABOUT_SECTION]: <AboutSection />,
+    [ENERGY_AS_A_SERVICE]: <EnergyAsAServiceSection />,
+    [ENVIRONMENT_IMPACT]: <EnvironmentImpactSection />,
+    [PRODUCT_OPTION]: <ProductOption />,
+    [PRODUCTS_SECTION]: <ProductsSection />,
+    [WHY_CHOOSE_US]: <WhyChooseUsSection />,
+    [TRUST_BADGES]: <TrustBadgesBar />,
+    [GOV_SCHEMES]: <GovSchemeCards />,
+    [SOLAR_CALCULATOR]: <SolarCalculator />,
+    [SOLAR_JOURNEY]: <SolarJourneySection />,
+    [PORTFOLIO_SLIDER]: <PortfolioSlider />,
+    [TESTIMONIALS_SLIDER]: <TestimonialsSlider />,
+    [LATEST_BLOGS]: <LatestBlogsSection />,
+  };
 
   return (
     <div className="flex flex-col gap-4 animate-fade-in-up">
@@ -76,21 +118,14 @@ const PageHome = () => {
             defaultTitle="MABRIX Digital Connect | Clean Solar Power Solutions"
             defaultDescription="We design, build and commission rooftop, ground-mount, hybrid and open access solar plants. Govt-approved Solar EPC company in Dehradun."
           />
-          <HeroBanner />
-          <ServicesMarquee />
-          <AboutSection />
-          <EnergyAsAServiceSection />
-          <EnvironmentImpactSection />
-          <ProductOption />
-          <ProductsSection />
-          <WhyChooseUsSection />
-          <TrustBadgesBar />
-          <GovSchemeCards />
-          <SolarCalculator />
-          <SolarJourneySection />
-          <PortfolioSlider />
-          <TestimonialsSlider />
-          <LatestBlogsSection />
+          <SortableSectionList
+            order={sectionOrder}
+            sections={sectionsMap}
+            onMove={moveSection}
+            onReorder={reorderSections}
+            startIndex={2}
+            disabled={isSaving}
+          />
           {/* <FaqSection /> */}
         </div>
       )}

@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { ChevronDownIcon, PencilIcon, SparklesIcon } from "@animateicons/react/lucide";
+import { ChevronDownIcon, ChevronUpIcon, PencilIcon, SparklesIcon } from "@animateicons/react/lucide";
 import Button from "../button";
 import ToggleSwitch from "../toggle";
+import { useSectionOrderItem } from "../sortable-section-list";
 
 export default function Accordion({
   index,
@@ -23,6 +24,8 @@ export default function Accordion({
   const [internalOpen, setInternalOpen] = useState(isOpenDefault);
   const isControlled = typeof controlledIsOpen === "boolean";
   const isOpen = isControlled ? controlledIsOpen : internalOpen;
+  const orderItem = useSectionOrderItem();
+  const displayIndex = orderItem?.position ?? index;
 
   const published = isActive !== undefined ? isActive : isPublished !== undefined ? isPublished : true;
 
@@ -41,9 +44,24 @@ export default function Accordion({
           className="flex items-start sm:items-center gap-3 sm:gap-3.5 cursor-pointer flex-1 select-none"
           onClick={handleToggle}
         >
-          {index !== undefined && (
+          {orderItem && (
+            <span
+              title="Drag to reorder section"
+              className="hidden sm:inline-flex items-center justify-center text-slate-400 hover:text-amber-500 cursor-grab active:cursor-grabbing shrink-0 -mr-1.5 transition-colors"
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <circle cx="5.5" cy="3.5" r="1.25" />
+                <circle cx="10.5" cy="3.5" r="1.25" />
+                <circle cx="5.5" cy="8" r="1.25" />
+                <circle cx="10.5" cy="8" r="1.25" />
+                <circle cx="5.5" cy="12.5" r="1.25" />
+                <circle cx="10.5" cy="12.5" r="1.25" />
+              </svg>
+            </span>
+          )}
+          {displayIndex !== undefined && (
             <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-xl bg-gradient-to-br from-[#101438] to-[#1e2669] text-amber-400 font-extrabold text-xs sm:text-sm border border-amber-500/30 flex items-center justify-center shrink-0 shadow-xs">
-              {typeof index === "number" ? String(index).padStart(2, "0") : index}
+              {typeof displayIndex === "number" ? String(displayIndex).padStart(2, "0") : displayIndex}
             </div>
           )}
 
@@ -88,6 +106,33 @@ export default function Accordion({
               onClick={(e) => e.stopPropagation()}
             >
               {extraActions}
+
+              {orderItem && (
+                <div
+                  className="inline-flex items-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden shadow-2xs"
+                  title="Reorder section position"
+                >
+                  <button
+                    type="button"
+                    onClick={orderItem.onMoveUp}
+                    disabled={orderItem.isFirst || orderItem.disabled}
+                    aria-label="Move section up"
+                    className="p-1 sm:p-1.5 text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-500/15 hover:text-amber-600 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                  >
+                    <ChevronUpIcon size={14} />
+                  </button>
+                  <span className="w-px h-4 bg-slate-200 dark:bg-slate-700" />
+                  <button
+                    type="button"
+                    onClick={orderItem.onMoveDown}
+                    disabled={orderItem.isLast || orderItem.disabled}
+                    aria-label="Move section down"
+                    className="p-1 sm:p-1.5 text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-500/15 hover:text-amber-600 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                  >
+                    <ChevronDownIcon size={14} />
+                  </button>
+                </div>
+              )}
 
               {onStatusToggle && (
                 <ToggleSwitch

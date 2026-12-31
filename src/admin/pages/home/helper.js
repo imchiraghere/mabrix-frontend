@@ -1,5 +1,12 @@
+import {
+  DEFAULT_DELIVERY_SERVICES,
+  DEFAULT_GLOBE_CONFIG,
+} from "@/components/home/hero-globe-visual";
+import { normalizeToolsOrbitData } from "@/components/home/tools-orbit-section";
+
 export const HERO_BANNER = "hero-banner";
 export const SERVICES_MARQUEE = "services-marquee";
+export const TOOLS_ORBIT = "tools-orbit";
 export const ABOUT_SECTION = "about-section";
 export const ENERGY_AS_A_SERVICE = "energy-as-a-service";
 export const ENVIRONMENT_IMPACT = "environment-impact";
@@ -19,6 +26,7 @@ export const SEO = "seo";
 export const INITIAL_SECTION_STATUS = {
   [HERO_BANNER]: true,
   [SERVICES_MARQUEE]: true,
+  [TOOLS_ORBIT]: true,
   [ABOUT_SECTION]: true,
   [ENERGY_AS_A_SERVICE]: true,
   [ENVIRONMENT_IMPACT]: true,
@@ -36,6 +44,25 @@ export const INITIAL_SECTION_STATUS = {
   [SEO]: true,
 };
 
+export const DEFAULT_HOME_SECTION_ORDER = [
+  HERO_BANNER,
+  SERVICES_MARQUEE,
+  TOOLS_ORBIT,
+  ABOUT_SECTION,
+  ENERGY_AS_A_SERVICE,
+  ENVIRONMENT_IMPACT,
+  PRODUCT_OPTION,
+  PRODUCTS_SECTION,
+  WHY_CHOOSE_US,
+  TRUST_BADGES,
+  GOV_SCHEMES,
+  SOLAR_CALCULATOR,
+  SOLAR_JOURNEY,
+  PORTFOLIO_SLIDER,
+  TESTIMONIALS_SLIDER,
+  LATEST_BLOGS,
+];
+
 export const getBlankHeroBannerSlide = () => ({
   id: Date.now(),
   badge: "",
@@ -50,11 +77,40 @@ export const getBlankHeroBannerSlide = () => ({
   features: [""],
 });
 
-export const getInitialHeroBanner = (data = {}) => ({
-  is_active: data?.is_active !== false,
-  slides: data?.slides || [],
-  stats: data?.stats || [],
+export const getBlankDeliveryService = () => ({
+  id: `srv-${Date.now()}`,
+  title: "",
+  subtitle: "",
+  icon: "search",
+  isActive: true,
 });
+
+export const getInitialHeroBanner = (data = {}) => {
+  const rawGlobe = data?.globeConfig || {};
+  return {
+    is_active: data?.is_active !== false,
+    visualMode: data?.visualMode === "globe" ? "globe" : "media",
+    globeConfig: {
+      ...DEFAULT_GLOBE_CONFIG,
+      ...rawGlobe,
+      deliveryServices: Array.isArray(rawGlobe.deliveryServices)
+        ? rawGlobe.deliveryServices
+        : DEFAULT_DELIVERY_SERVICES,
+    },
+    slides: data?.slides || [],
+    stats: data?.stats || [],
+  };
+};
+
+export const getBlankOrbitIcon = () => ({
+  id: `orb-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+  label: "",
+  iconKey: "google_analytics",
+  image: "",
+  isActive: true,
+});
+
+export const getInitialToolsOrbit = (data = {}) => normalizeToolsOrbitData(data);
 
 export const getInitialServicesMarquee = (data = {}) => ({
   items: data?.items || [],
