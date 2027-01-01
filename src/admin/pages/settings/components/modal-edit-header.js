@@ -22,6 +22,8 @@ import Button from "../../../components/button";
 import Input from "../../../components/input";
 import ToggleSwitch from "../../../components/toggle";
 import Select from "../../../components/select";
+import MediaCardUploader from "../../../components/media-card-uploader";
+import RenderImage from "../../../components/render-image";
 import { IconSelector } from "../../../components/icon-selector";
 import { useConfirmModal } from "../../../components/confirm-modal";
 import {
@@ -29,6 +31,7 @@ import {
   getBlankSubcategory,
   getInitialHeader,
   groupSubcategories,
+  LOGO_DISPLAY_MODE_OPTIONS,
   MEGA_MENU_SAMPLE_SUBCATEGORIES,
   SUBMENU_LAYOUT_OPTIONS,
 } from "../helper";
@@ -73,10 +76,11 @@ function SortableNavRow({ id, children }) {
   );
 }
 
-export default function ModalEditHeader({ isOpen, data, onSave, onClose }) {
+export default function ModalEditHeader({ isOpen, data, logo = "", onSave, onClose }) {
   const { confirm } = useConfirmModal();
 
   const [header, setHeader] = useState(() => getInitialHeader(data));
+  const [headerLogo, setHeaderLogo] = useState(logo || "");
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
@@ -103,8 +107,9 @@ export default function ModalEditHeader({ isOpen, data, onSave, onClose }) {
   useEffect(() => {
     if (isOpen && data) {
       setHeader(getInitialHeader(data));
+      setHeaderLogo(logo || "");
     }
-  }, [isOpen, data]);
+  }, [isOpen, data, logo]);
 
   const [expandedPageId, setExpandedPageId] = useState(null);
 
@@ -292,8 +297,14 @@ export default function ModalEditHeader({ isOpen, data, onSave, onClose }) {
 
   const handleSubmit = (e) => {
     if (e) e.preventDefault();
-    onSave(header);
+    onSave(header, headerLogo);
   };
+
+  const logoMode = header.logo_display_mode || "both";
+  const logoHeight = Math.min(120, Math.max(24, Number(header.logo_height) || 64));
+  const showLogoImage = logoMode !== "text" && Boolean(headerLogo);
+  const showLogoText =
+    logoMode !== "image" && Boolean(header.logo_title || header.logo_desc);
 
   return (
     <Modal
@@ -321,27 +332,155 @@ export default function ModalEditHeader({ isOpen, data, onSave, onClose }) {
       }
     >
       <form onSubmit={handleSubmit} className="space-y-6">
-        {/* Brand identity section */}
+        {/* Brand identity & Logo customization section */}
         <Modal.Section
-          title="Brand Identity"
-          description="Brand name and tagline shown beside the navbar logo and on the page loader. The logo image itself is managed in Brand Logos & Favicon."
+          title="Brand Identity & Header Logo"
+          description="Customize header logo image, display mode (Image + Text, Image Only, or Text Only), logo height, and brand text shown in the navbar."
         >
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <Input
-              label="Brand Title (Logo Title)"
-              value={header.logo_title || ""}
-              onChange={(e) => handleHeaderField("logo_title", e.target.value)}
-            />
-            <Input
-              label="Brand Tagline / Description"
-              value={header.logo_desc || ""}
-              onChange={(e) => handleHeaderField("logo_desc", e.target.value)}
-            />
-            <Input
-              label="Page Loader Text"
-              value={header.loadingText || ""}
-              onChange={(e) => handleHeaderField("loadingText", e.target.value)}
-            />
+          <div className="space-y-4">
+            {/* Display Mode & Logo Height */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+              <Select
+                label="Logo Display Mode"
+                value={logoMode}
+                onChange={(val) => handleHeaderField("logo_display_mode", val)}
+                options={LOGO_DISPLAY_MODE_OPTIONS}
+                searchable={false}
+              />
+
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                    Logo Height
+                  </label>
+                  <span className="text-[11px] font-mono font-bold text-amber-600 dark:text-amber-400">
+                    {logoHeight}px
+                  </span>
+                </div>
+                <div className="flex items-center gap-3 h-[42px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60">
+                  <input
+                    type="range"
+                    min={24}
+                    max={120}
+                    step={2}
+                    value={logoHeight}
+                    disabled={logoMode === "text"}
+                    onChange={(e) =>
+                      handleHeaderField("logo_height", Number(e.target.value))
+                    }
+                    className="flex-1 accent-amber-500 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                  />
+                  <input
+                    type="number"
+                    min={24}
+                    max={120}
+                    value={logoHeight}
+                    disabled={logoMode === "text"}
+                    onChange={(e) =>
+                      handleHeaderField(
+                        "logo_height",
+                        Math.min(120, Math.max(24, Number(e.target.value) || 24))
+                      )
+                    }
+                    className="w-16 text-xs font-mono font-bold text-center px-1.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:border-amber-500 focus:outline-none disabled:opacity-40"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Live Header Logo Preview */}
+            <div className="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white px-4 py-3 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                {showLogoImage && (
+                  <div className="flex items-center justify-center shrink-0">
+                    <RenderImage
+                      fileKey={headerLogo}
+                      alt={header.logo_title || "Header Logo Preview"}
+                      style={{ height: `${Math.min(logoHeight, 72)}px`, width: "auto" }}
+                      className="max-w-[200px] object-contain"
+                    />
+                  </div>
+                )}
+                {showLogoText && (
+                  <div className="flex flex-col min-w-0">
+                    {header.logo_title && (
+                      <span className="text-base font-bold tracking-tight text-[#1b1969] leading-tight truncate">
+                        {header.logo_title}
+                      </span>
+                    )}
+                    {header.logo_desc && (
+                      <span className="text-[10px] font-semibold text-slate-600 tracking-tight truncate">
+                        {header.logo_desc}
+                      </span>
+                    )}
+                  </div>
+                )}
+                {!showLogoImage && !showLogoText && (
+                  <span className="text-xs font-medium text-slate-400">
+                    No logo image or text configured yet.
+                  </span>
+                )}
+              </div>
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-500 shrink-0">
+                Live Preview
+              </span>
+            </div>
+
+            {/* Logo Image Uploader (hidden in Text Only mode) */}
+            {logoMode !== "text" && (
+              <div className="flex flex-col sm:flex-row gap-4 items-start">
+                <MediaCardUploader
+                  type="image"
+                  label="Header Logo Image"
+                  sublabel="PNG, SVG, JPG, or WebP (transparent recommended)"
+                  value={headerLogo}
+                  isActive={Boolean(headerLogo)}
+                  aspectRatio="aspect-[16/7]"
+                  maxWidth="max-w-xs"
+                  onUpload={(url) => setHeaderLogo(url)}
+                  onRemove={() => setHeaderLogo("")}
+                />
+                <div className="flex-1 w-full space-y-2">
+                  <Input
+                    label="Logo Image Path / URL"
+                    value={headerLogo || ""}
+                    onChange={(e) => setHeaderLogo(e.target.value)}
+                    placeholder="/assets/images/mabrix/mabrix-logo.png"
+                  />
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                    Upload a new logo image, pick from Media Gallery, or paste a path/URL.
+                    This updates <code>brand_assets.headerLogo</code> across your site header.
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* Text fields (title/tagline hidden in Image Only mode) */}
+            <div
+              className={`grid grid-cols-1 gap-4 ${
+                logoMode === "image" ? "md:grid-cols-1" : "md:grid-cols-3"
+              }`}
+            >
+              {logoMode !== "image" && (
+                <>
+                  <Input
+                    label="Brand Title (Logo Title)"
+                    value={header.logo_title || ""}
+                    onChange={(e) => handleHeaderField("logo_title", e.target.value)}
+                  />
+                  <Input
+                    label="Brand Tagline / Description"
+                    value={header.logo_desc || ""}
+                    onChange={(e) => handleHeaderField("logo_desc", e.target.value)}
+                  />
+                </>
+              )}
+              <Input
+                label="Page Loader Text"
+                value={header.loadingText || ""}
+                onChange={(e) => handleHeaderField("loadingText", e.target.value)}
+              />
+            </div>
           </div>
         </Modal.Section>
 

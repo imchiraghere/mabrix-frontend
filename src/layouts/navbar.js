@@ -44,6 +44,11 @@ export default function Navbar() {
 
   const currentPath = router?.asPath?.split("?")[0]?.split("#")[0] || router?.pathname || "";
   const logoSrc = resolveFileUrl(brand?.headerLogo);
+  const logoMode = header?.logo_display_mode || "both";
+  const logoHeight = Math.min(120, Math.max(24, Number(header?.logo_height) || 64));
+  const showLogoImage = logoMode !== "text" && Boolean(logoSrc);
+  const showLogoText =
+    logoMode !== "image" && Boolean(header?.logo_title || header?.logo_desc);
   const navItems = header?.pages || [];
 
   const isLinkActive = (href) => {
@@ -69,24 +74,31 @@ export default function Navbar() {
         )}
 
         <div className={`${CONTAINER_CLASS} relative py-3 flex items-center justify-between`}>
-          <Link href={PAGES_SLUG.HOME} className="flex items-center gap-3 group">
-            <div className="w-16 h-16 relative flex items-center justify-center shrink-0">
-              {logoSrc && (
+          <Link href={PAGES_SLUG.HOME} className="flex items-center gap-3 group shrink-0">
+            {showLogoImage && (
+              <div className="relative flex items-center justify-center shrink-0">
                 <img
                   src={logoSrc}
-                  alt={header?.logo_title || ""}
-                  className="w-full h-full object-contain"
+                  alt={header?.logo_title || "Logo"}
+                  style={{ height: `${logoHeight}px`, width: "auto" }}
+                  className="max-w-[200px] sm:max-w-[260px] object-contain"
                 />
-              )}
-            </div>
-            <div className="flex flex-col">
-              <span className="text-base sm:text-lg font-bold tracking-tight text-[#1b1969] group-hover:text-amber-500 transition-colors">
-                {header?.logo_title}
-              </span>
-              <span className="text-[10px] sm:text-[11px] font-semibold text-slate-600 group-hover:text-[#1b1969] tracking-tight transition-colors">
-                {header?.logo_desc}
-              </span>
-            </div>
+              </div>
+            )}
+            {showLogoText && (
+              <div className="flex flex-col">
+                {header?.logo_title && (
+                  <span className="text-base sm:text-lg font-bold tracking-tight text-[#1b1969] group-hover:text-amber-500 transition-colors">
+                    {header.logo_title}
+                  </span>
+                )}
+                {header?.logo_desc && (
+                  <span className="text-[10px] sm:text-[11px] font-semibold text-slate-600 group-hover:text-[#1b1969] tracking-tight transition-colors">
+                    {header.logo_desc}
+                  </span>
+                )}
+              </div>
+            )}
           </Link>
 
           <div className="hidden lg:flex items-center gap-7 text-[13.5px] font-semibold text-slate-700">

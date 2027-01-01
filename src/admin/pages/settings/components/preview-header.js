@@ -11,27 +11,41 @@ import {
 export default function PreviewHeader({ data, logo }) {
   const header = data || {};
   const pages = Array.isArray(header.pages) ? header.pages : [];
+  const logoMode = header.logo_display_mode || "both";
+  const logoHeight = Math.min(88, Math.max(24, Number(header.logo_height) || 52));
+  const showLogoImage = logoMode !== "text" && Boolean(logo);
+  const showLogoText =
+    logoMode !== "image" && Boolean(header.logo_title || header.logo_desc);
 
   return (
     <div className="rounded-2xl bg-white border border-slate-200/90 shadow-xs overflow-visible">
       <div className="relative px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         {/* Brand */}
         <div className="flex items-center gap-2.5 group shrink-0">
-          <div className="w-11 h-11 sm:w-12 sm:h-12 relative flex items-center justify-center shrink-0">
-            <RenderImage
-              fileKey={logo}
-              alt={header.logo_title || "Logo"}
-              className="w-full h-full object-contain"
-            />
-          </div>
-          <div className="flex flex-col">
-            <span className="text-base sm:text-lg font-bold tracking-tight text-[#1b1969] group-hover:text-amber-500 transition-colors">
-              {header.logo_title || "MABRIX DIGITAL CONNECT"}
-            </span>
-            <span className="text-[10px] sm:text-[11px] font-semibold text-slate-600 group-hover:text-[#1b1969] tracking-tight transition-colors">
-              {header.logo_desc || "Delivering Excellence For Sustainable Future"}
-            </span>
-          </div>
+          {showLogoImage && (
+            <div className="relative flex items-center justify-center shrink-0">
+              <RenderImage
+                fileKey={logo}
+                alt={header.logo_title || "Logo"}
+                style={{ height: `${logoHeight}px`, width: "auto" }}
+                className="max-w-[180px] sm:max-w-[220px] object-contain"
+              />
+            </div>
+          )}
+          {showLogoText && (
+            <div className="flex flex-col">
+              {header.logo_title && (
+                <span className="text-base sm:text-lg font-bold tracking-tight text-[#1b1969] group-hover:text-amber-500 transition-colors">
+                  {header.logo_title}
+                </span>
+              )}
+              {header.logo_desc && (
+                <span className="text-[10px] sm:text-[11px] font-semibold text-slate-600 group-hover:text-[#1b1969] tracking-tight transition-colors">
+                  {header.logo_desc}
+                </span>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Navigation Links (matching web Navbar) */}

@@ -8,7 +8,7 @@ import {
   ExternalLinkIcon,
 } from "@animateicons/react/lucide";
 import { FiNavigation, FiLayers, FiPhoneCall, FiMousePointer } from "react-icons/fi";
-import { getSettings, updateSettingsSection } from "../../api/settings";
+import { getSettings, updateSettings, updateSettingsSection } from "../../api/settings";
 import { showToast } from "../../utils/toast";
 import { TOAST_TYPE, WEBSITE_URL } from "../../utils/constant";
 import Toggle from "../../components/toggle";
@@ -24,6 +24,7 @@ export default function HeaderCmsPage() {
   const [topbarData, setTopbarData] = useState({});
   const [footerData, setFooterData] = useState({});
   const [headerLogo, setHeaderLogo] = useState("");
+  const [brandAssets, setBrandAssets] = useState({});
 
   const [isLoading, setIsLoading] = useState(true);
   const [isSavingHeader, setIsSavingHeader] = useState(false);
@@ -41,7 +42,9 @@ export default function HeaderCmsPage() {
       setHeaderData(data.header || {});
       setTopbarData(data.topbar || {});
       setFooterData(data.footer || {});
-      setHeaderLogo(data.brand_assets?.headerLogo || data.brand_assets?.logo || "");
+      const assets = data.brand_assets || {};
+      setBrandAssets(assets);
+      setHeaderLogo(assets.headerLogo || assets.logo || "");
     } catch (err) {
       showToast({
         title: "Load Failed",
@@ -57,15 +60,27 @@ export default function HeaderCmsPage() {
     loadHeader();
   }, [loadHeader]);
 
-  const handleSaveHeader = async (updated) => {
+  const handleSaveHeader = async (updated, updatedLogo) => {
     setIsSavingHeader(true);
     try {
-      await updateSettingsSection({ section: "header", data: updated });
+      const nextBrandAssets =
+        updatedLogo !== undefined
+          ? { ...brandAssets, headerLogo: updatedLogo }
+          : brandAssets;
+
+      if (updatedLogo !== undefined) {
+        await updateSettings({ header: updated, brand_assets: nextBrandAssets });
+        setBrandAssets(nextBrandAssets);
+        setHeaderLogo(updatedLogo);
+      } else {
+        await updateSettingsSection({ section: "header", data: updated });
+      }
+
       setHeaderData(updated);
       setIsEditHeaderOpen(false);
       showToast({
         title: "Main Header Updated",
-        message: "Website main header & navigation saved to database.",
+        message: "Website header, logo & navigation saved to database.",
         type: TOAST_TYPE.SUCCESS,
       });
     } catch (err) {
@@ -349,6 +364,7 @@ export default function HeaderCmsPage() {
       <ModalEditHeader
         isOpen={isEditHeaderOpen}
         data={headerData}
+        logo={headerLogo}
         isSaving={isSavingHeader}
         onSave={handleSaveHeader}
         onClose={() => setIsEditHeaderOpen(false)}

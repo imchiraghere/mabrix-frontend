@@ -22,6 +22,24 @@ export const getBlankSubcategory = (group = "") => ({
   badge: "",
 });
 
+export const LOGO_DISPLAY_MODE_OPTIONS = [
+  {
+    value: "both",
+    label: "Image + Text",
+    description: "Display logo image alongside brand title & tagline",
+  },
+  {
+    value: "image",
+    label: "Image Only",
+    description: "Display only the uploaded logo image (hide title & tagline)",
+  },
+  {
+    value: "text",
+    label: "Text Only",
+    description: "Display only brand title & tagline (hide logo image)",
+  },
+];
+
 export const SUBMENU_LAYOUT_OPTIONS = [
   {
     value: "mega",
@@ -105,6 +123,8 @@ export const INITIAL_SECTION_STATUS = {
 
 export const getInitialHeader = (src) => ({
   is_active: src?.is_active !== false,
+  logo_display_mode: src?.logo_display_mode || "both",
+  logo_height: Number(src?.logo_height) > 0 ? Number(src.logo_height) : 64,
   logo_title: src?.logo_title || "",
   logo_desc: src?.logo_desc || "",
   loadingText: src?.loadingText || "",

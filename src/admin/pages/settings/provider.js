@@ -205,6 +205,45 @@ const useProvider = () => {
     [fetchSettingsData],
   );
 
+  const saveHeaderWithLogo = useCallback(
+    async (updatedHeader, updatedLogo) => {
+      try {
+        setIsSaving(true);
+        const nextLogos =
+          updatedLogo !== undefined
+            ? { ...(brandSettings.logos || {}), headerLogo: updatedLogo }
+            : brandSettings.logos || {};
+        const res = await updateSettings({
+          header: updatedHeader,
+          ...(updatedLogo !== undefined ? { brand_assets: nextLogos } : {}),
+        });
+        const saved = res?.data;
+        setBrandSettings((prev) => ({
+          ...prev,
+          header: saved?.header || updatedHeader,
+          logos: saved?.brand_assets || nextLogos,
+        }));
+        fetchCustomPages();
+        setActiveModal(null);
+        showToast({
+          title: "Header Updated",
+          message: "Header, logo & navigation successfully updated in database.",
+          type: TOAST_TYPE.SUCCESS,
+        });
+      } catch (err) {
+        showToast({
+          title: "Save Failed",
+          message: err?.response?.data?.error || "Could not save header settings.",
+          type: TOAST_TYPE.ERROR,
+        });
+        fetchSettingsData();
+      } finally {
+        setIsSaving(false);
+      }
+    },
+    [brandSettings.logos, fetchCustomPages, fetchSettingsData],
+  );
+
   const toggleSectionStatus = useCallback(
     async (key, sectionName) => {
       const current = brandSettings?.[key];
@@ -320,6 +359,7 @@ const useProvider = () => {
     isSectionActive,
     toggleSectionStatus,
     updateSection,
+    saveHeaderWithLogo,
     saveGlobalSeo,
     isLoading,
     isSaving,

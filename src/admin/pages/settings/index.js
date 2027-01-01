@@ -42,6 +42,7 @@ const Settings = () => {
     activeModal,
     setActiveModal,
     updateSection,
+    saveHeaderWithLogo,
     openAccordion,
     toggleAccordion,
     isSectionActive,
@@ -308,7 +309,8 @@ const Settings = () => {
         <ModalEditHeader
           isOpen={true}
           data={brandSettings.header}
-          onSave={(updated) => updateSection("header", updated)}
+          logo={brandSettings.logos?.headerLogo}
+          onSave={saveHeaderWithLogo}
           onClose={() => setActiveModal(null)}
         />
       )}
